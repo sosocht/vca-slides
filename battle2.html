@@ -295,7 +295,7 @@
 <div class="ecran" id="x"><div>
       <span class="marque"><img class="mq-vca" src="assets/vca2-logo.png" alt="Vibe Coding Arena II"><i class="mq-sep"></i><svg viewBox="0 0 64 64"><path d="M32 8L56 20L32 32L8 20Z" fill="#002FA7"/><path d="M10 32L32 43L54 32M10 43L32 54L54 43" fill="none" stroke="#3D63C9" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>Brainfold</span>
       <div class="merci"><h2 data-ph="1">Merci</h2><p data-ph="1">au jury</p></div>
-      <a class="acc" href="index.html">Accueil</a><span class="num">4 / 4</span>
+      <span class="num">4 / 4</span>
     </div></div>
 <div class="memo">
   <ul class="on"><li>Se présenter : Out of Context</li><li>Le nom : Brainfold</li><li>La promesse en une phrase</li></ul>
@@ -340,5 +340,5 @@ addEventListener('click',e=>{if(!e.target.closest('.notes'))avance()});
 (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>va(0));
 addEventListener('load',()=>va(0));
 </script>
-<style>.acc{position:absolute;left:calc(3 * var(--u));bottom:calc(2 * var(--u));font-size:calc(1.4 * var(--u));color:#6B7280;text-decoration:none;padding:calc(.5 * var(--u)) calc(1.2 * var(--u));border-radius:99px}.acc:hover{background:rgba(11,13,18,.07)}</style><script>addEventListener("keydown",function(e){if((e.key==="h"||e.key==="H")&&!e.target.isContentEditable&&!e.metaKey&&!e.ctrlKey)location.href="index.html"})</script></body>
+<style>.acc{position:fixed;z-index:50;left:1.2vw;bottom:1vw;opacity:0;transition:opacity .2s;font:500 13px sans-serif;color:#6B7280;background:rgba(245,245,246,.8);text-decoration:none;padding:calc(.5 * var(--u)) calc(1.2 * var(--u));border-radius:99px}.acc:hover{opacity:1;background:rgba(11,13,18,.07)}body:hover .acc{opacity:.35}</style><a class="acc" href="index.html">Accueil</a><script>try{if(performance.getEntriesByType("navigation")[0].type==="reload")location.replace("index.html")}catch(e){}addEventListener("keydown",function(e){if((e.key==="h"||e.key==="H")&&!e.target.isContentEditable&&!e.metaKey&&!e.ctrlKey)location.href="index.html"})</script></body>
 </html>

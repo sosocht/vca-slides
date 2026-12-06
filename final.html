@@ -655,5 +655,5 @@ addEventListener('keydown',e=>{
 });
 (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>va(i));
 </script>
-<style>.acc{position:absolute;left:calc(3 * var(--u));bottom:calc(2 * var(--u));font-size:calc(1.4 * var(--u));color:#6B7280;text-decoration:none;padding:calc(.5 * var(--u)) calc(1.2 * var(--u));border-radius:99px}.acc:hover{background:rgba(11,13,18,.07)}</style><script>addEventListener("keydown",function(e){if((e.key==="h"||e.key==="H")&&!e.target.isContentEditable&&!e.metaKey&&!e.ctrlKey)location.href="index.html"})</script></body>
+<style>.acc{position:fixed;z-index:50;left:1.2vw;bottom:1vw;opacity:0;transition:opacity .2s;font:500 13px sans-serif;color:#6B7280;background:rgba(245,245,246,.8);text-decoration:none;padding:calc(.5 * var(--u)) calc(1.2 * var(--u));border-radius:99px}.acc:hover{opacity:1;background:rgba(11,13,18,.07)}body:hover .acc{opacity:.35}</style><a class="acc" href="index.html">Accueil</a><script>try{if(performance.getEntriesByType("navigation")[0].type==="reload")location.replace("index.html")}catch(e){}addEventListener("keydown",function(e){if((e.key==="h"||e.key==="H")&&!e.target.isContentEditable&&!e.metaKey&&!e.ctrlKey)location.href="index.html"})</script></body>
 </html>
