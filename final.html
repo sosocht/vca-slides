@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brainfold final</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23002FA7'/%3E%3Ctext x='32' y='47' font-family='Arial' font-weight='700' font-size='44' text-anchor='middle' fill='%23fff'%3EF%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  html,body{height:100%;overflow:hidden}
+  body{font-family:"Plus Jakarta Sans",sans-serif;background:#F5F5F6}
+
+  :root{--bleu:#002FA7;--clair:#8FA8EB;--encre:#0B0D12;--gris:#5A6170;--rouge:#D64545;--vert:#127A4B;--filet:rgba(11,13,18,.14)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  .ecran{container-type:size;position:absolute;inset:0;overflow:hidden;color:var(--encre);background:#F5F5F6;display:none}
+  .ecran.on{display:block}
+  .ecran>div{--u:min(1cqw,1.7778cqh);--m:calc(3 * var(--u));position:absolute;inset:0;padding:var(--m) var(--m) calc(var(--m) + calc(3 * var(--u)));display:flex;flex-direction:column}
+  .marque{position:absolute;top:var(--m);right:var(--m);font-weight:600;font-size:calc(2.1 * var(--u));letter-spacing:-.01em}
+  h2{text-box:trim-both cap alphabetic;font-size:calc(4.6 * var(--u));line-height:1.08;font-weight:600;letter-spacing:-.02em}
+  .src{text-box:trim-both cap alphabetic;position:absolute;left:var(--m);bottom:var(--m);font-size:calc(1.3 * var(--u));font-weight:400;color:var(--gris);white-space:nowrap}
+
+  .marque{display:flex;align-items:center;gap:calc(.9 * var(--u))}
+  .marque svg{width:calc(2.9 * var(--u));height:calc(2.9 * var(--u))}
+  .marque .mq-vca{height:calc(4.2 * var(--u));width:auto;margin:calc(-.6 * var(--u)) 0}
+  .marque .mq-sep{width:1px;height:calc(3.2 * var(--u));background:currentColor;opacity:.25;margin:0 calc(.5 * var(--u))}
+  .num{text-box:trim-both cap alphabetic;position:absolute;right:var(--m);bottom:var(--m);font-size:calc(1 * var(--u));font-weight:300;color:var(--gris)}
+  .lg{display:flex;gap:calc(1 * var(--u));align-items:center}
+  .lg img,.lg svg{height:calc(3.6 * var(--u));width:auto;display:block;flex:none}
+  .ic{width:calc(1.9 * var(--u));height:calc(1.9 * var(--u));flex:none}
+
+  /* écran 1 */
+  #e1 .corps{flex:1;display:grid;grid-template-columns:1fr .92fr;gap:calc(7 * var(--u));align-items:center;margin-top:calc(2 * var(--u))}
+  #e1 h2{margin-top:calc(2 * var(--u))}
+  #e1 .stats{display:flex;flex-direction:column;gap:calc(4.2 * var(--u))}
+  #e1 .stat b{display:block;font-size:calc(6.4 * var(--u));font-weight:600;line-height:1;letter-spacing:-.035em;color:var(--bleu);white-space:nowrap}
+  #e1 .stat p{font-size:calc(2 * var(--u));margin-top:calc(1.2 * var(--u));line-height:1.3;max-width:calc(34 * var(--u));text-wrap:balance}
+  #e1 .stats{align-items:flex-start}
+  #e1 .corps{position:relative}
+  #e1 .sep{position:absolute;left:50%;top:calc(46% - 11 * var(--u));height:calc(22 * var(--u));border-left:calc(.2 * var(--u)) dotted rgba(11,13,18,.28);transition:opacity .6s ease;pointer-events:none}
+  body:not(.fixe) #e1:is([data-p="0"],[data-p="1"],[data-p="3"],[data-p="4"]) .sep{opacity:0}
+  body.fixe #e1 .sep{display:none}
+  #e1 .stat b i{font-style:normal;font-weight:500;font-size:.62em;margin-right:.12em;vertical-align:.12em}
+  #e1 .stat b small{font-size:.5em;letter-spacing:-.02em;margin-left:.3em}
+  #e1 .stat b i.pl{font-size:.5em;font-weight:600;letter-spacing:-.02em;margin-right:.3em;vertical-align:0}
+  /* animation : phases pilotées par data-p */
+  #e1 .stat,#e1 .cas{transition:transform .9s cubic-bezier(.2,.7,.2,1),opacity .6s ease}
+  .mes #e1 .stat,.mes #e1 .cas{transition:none}
+  body:not(.fixe) #e1[data-p="0"] .stat,body:not(.fixe) #e1[data-p="1"] .stat+.stat{opacity:0}
+  body:not(.fixe) #e1[data-p="0"] .cas,body:not(.fixe) #e1[data-p="1"] .cas,body:not(.fixe) #e1[data-p="2"] .cas{opacity:0}
+  #e1 .f,#e1 .pq{transition:opacity .5s ease,translate .5s ease}
+  body:not(.fixe) #e1:not([data-p="3"]):not([data-p="4"]) :is(.f,.pq){opacity:0;translate:0 calc(1 * var(--u))}
+  #e1 .f:nth-of-type(2){transition-delay:.9s}#e1 .f:nth-of-type(3){transition-delay:1.8s}#e1 .f:nth-of-type(4){transition-delay:2.7s}#e1 .pq{transition-delay:4.2s}
+  #e1 .lg{margin-top:calc(1.4 * var(--u));gap:calc(.8 * var(--u))}
+  #e1 .lg img{height:calc(2.3 * var(--u))}
+  #e1 .cas{background:#fff;border:1px solid var(--filet);border-radius:calc(1.8 * var(--u));padding:calc(2 * var(--u)) calc(2.2 * var(--u));display:flex;flex-direction:column;gap:calc(.9 * var(--u))}
+  #e1 .cas small{font-size:calc(1.5 * var(--u));font-weight:600;color:var(--gris)}
+  #e1 .f{display:flex;align-items:center;gap:calc(.9 * var(--u));font-size:calc(1.6 * var(--u));font-weight:500;background:#F5F5F6;border-radius:calc(.9 * var(--u));padding:calc(.8 * var(--u)) calc(1.1 * var(--u));white-space:nowrap}
+  #e1 .f img{height:calc(2.2 * var(--u));width:calc(2.2 * var(--u));object-fit:contain}
+  #e1 .f:nth-of-type(1){transform:rotate(-1.2deg)}#e1 .f:nth-of-type(2){transform:rotate(1deg) translateX(calc(1 * var(--u)))}#e1 .f:nth-of-type(3){transform:rotate(-.6deg) translateX(calc(.3 * var(--u)))}#e1 .f:nth-of-type(4){transform:rotate(1.4deg) translateX(calc(1.3 * var(--u)))}
+  #e1 .f:nth-of-type(n){transform:none}
+  #e1 .f{background:none;border-radius:0;border-top:1px solid var(--filet);padding:calc(.9 * var(--u)) calc(.4 * var(--u));justify-content:space-between}
+  #e1 .f .nm{display:flex;align-items:center;gap:calc(.9 * var(--u))}
+  #e1 .f .au{display:flex;align-items:center;gap:calc(.7 * var(--u));font-weight:400;color:var(--gris);font-size:calc(1.4 * var(--u))}
+  #e1 .f .au img{height:calc(2.6 * var(--u));width:calc(2.6 * var(--u));border-radius:50%;object-fit:cover}
+  #e1 .th{display:flex;justify-content:space-between;font-size:calc(1.2 * var(--u));font-weight:600;color:var(--gris);padding:0 calc(.4 * var(--u)) calc(.7 * var(--u))}
+  #e1 .pq{font-size:calc(1.7 * var(--u));margin-top:calc(.5 * var(--u))}
+  #e1 .pq b{font-weight:600}
+
+  /* écran 2 : schéma allégé, un seul fil (le devis Dupont) */
+  #e2 .flux{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;margin-top:calc(2 * var(--u));margin-bottom:calc(-2.4 * var(--u))}
+  #e2 .sc{width:max-content;flex:none;transform-origin:center}
+  #e2 .et4{display:grid;grid-template-columns:auto auto auto auto auto auto auto;justify-content:space-between;align-items:center;row-gap:calc(4.6 * var(--u));column-gap:calc(.8 * var(--u))}
+  #e2 .hd{grid-row:1;align-self:end;display:flex;flex-direction:column;gap:calc(1.6 * var(--u))}
+  #e2 .ti{font-size:calc(2.3 * var(--u));font-weight:600;letter-spacing:-.01em;white-space:nowrap}
+  #e2 .ti i{font-style:normal;color:var(--bleu)}
+  #e2 .hd .lg{gap:calc(.7 * var(--u))}
+  #e2 .hd .lg img{height:calc(2.6 * var(--u))}
+  #e2 .hd .lg svg{width:calc(2.6 * var(--u));height:calc(2.6 * var(--u));color:var(--bleu)}
+  #e2 .fil{grid-row:2}
+  #e2 .fle{grid-row:2;color:var(--bleu);font-size:calc(2.8 * var(--u));font-weight:600;line-height:1;padding:0 calc(.6 * var(--u))}
+  #e2 .vrac{display:flex;flex-direction:column;gap:calc(1 * var(--u))}
+  #e2 .ch{display:inline-flex;align-items:center;gap:calc(.6 * var(--u));width:fit-content;background:#fff;border:1px solid var(--filet);border-radius:calc(.8 * var(--u));padding:calc(.55 * var(--u)) calc(.9 * var(--u));font-size:calc(1.45 * var(--u));font-weight:500;white-space:nowrap}
+  #e2 .ch img{height:calc(1.8 * var(--u));width:calc(1.8 * var(--u));object-fit:contain}
+  #e2 .dos{background:#fff;border:1px solid var(--filet);border-radius:calc(1.4 * var(--u));padding:calc(1.4 * var(--u)) calc(1.6 * var(--u));display:flex;flex-direction:column;gap:calc(1.1 * var(--u))}
+  #e2 .dos .tt{display:flex;align-items:center;gap:calc(.6 * var(--u));font-size:calc(1.6 * var(--u));font-weight:600;white-space:nowrap}
+  #e2 .dos .tt svg{width:calc(2.1 * var(--u));height:calc(2.1 * var(--u))}
+  #e2 .dos .ics{display:flex;gap:calc(.6 * var(--u));padding-left:calc(.3 * var(--u))}
+  #e2 .dos .ics img{height:calc(2.5 * var(--u));width:auto}
+  #e2 .acc{display:inline-flex;align-items:center;gap:calc(.5 * var(--u));width:fit-content;background:var(--encre);color:#fff;border-radius:999px;padding:calc(.4 * var(--u)) calc(1 * var(--u));font-size:calc(1.4 * var(--u));font-weight:600;white-space:nowrap}
+  #e2 .acc svg{width:calc(1.4 * var(--u));height:calc(1.4 * var(--u))}
+  #e2 .un{display:inline-flex;align-items:center;gap:calc(.8 * var(--u));background:var(--vert);color:#fff;border-radius:calc(1.1 * var(--u));padding:calc(1.1 * var(--u)) calc(1.6 * var(--u));font-size:calc(1.7 * var(--u));font-weight:600;white-space:nowrap}
+  #e2 .un svg{width:calc(2.4 * var(--u));height:calc(2.4 * var(--u))}
+  #e2 .jul{display:inline-flex;align-items:center;gap:calc(.5 * var(--u));font-size:calc(1.45 * var(--u));font-weight:600;color:var(--gris);white-space:nowrap}
+  #e2 .jul svg{width:calc(1.8 * var(--u));height:calc(1.8 * var(--u));color:var(--bleu)}
+  #e2 .qr{display:flex;flex-direction:column;gap:calc(.8 * var(--u));align-items:flex-start}
+  #e2 .bul{background:#fff;border:1px solid var(--filet);border-radius:calc(1.2 * var(--u)) calc(1.2 * var(--u)) calc(1.2 * var(--u)) calc(.25 * var(--u));padding:calc(.7 * var(--u)) calc(1.1 * var(--u));font-size:calc(1.45 * var(--u));font-weight:500;white-space:nowrap}
+  #e2 .rep{align-self:flex-end;background:var(--bleu);color:#fff;border-radius:calc(1.2 * var(--u)) calc(1.2 * var(--u)) calc(.25 * var(--u)) calc(1.2 * var(--u));padding:calc(.7 * var(--u)) calc(1.1 * var(--u));font-size:calc(1.45 * var(--u));font-weight:600;white-space:nowrap}
+  #e2 .gain{display:inline-flex;align-items:center;gap:calc(.5 * var(--u));background:#fff;border:2px solid var(--vert);color:var(--vert);border-radius:999px;padding:calc(.45 * var(--u)) calc(1.1 * var(--u));font-size:calc(1.35 * var(--u));font-weight:600;white-space:nowrap;margin-top:calc(.3 * var(--u))}
+  #e2 .gain svg{width:calc(1.5 * var(--u));height:calc(1.5 * var(--u))}
+  #e2 .bo{grid-row:3;grid-column:1/-1;position:relative;height:calc(5.6 * var(--u));margin:calc(-3.2 * var(--u)) calc(9 * var(--u)) 0;border:calc(.3 * var(--u)) dashed var(--bleu);border-top:0;border-radius:0 0 calc(2.6 * var(--u)) calc(2.6 * var(--u))}
+  #e2 .bo{clip-path:polygon(-10% -100%,50% -100%,50% 1.5px,110% 1.5px,110% 200%,-10% 200%)} /* masque le trait fantôme du coin droit (bordure pointillée) */
+  #e2 .bo::before{content:"";position:absolute;left:calc(-.95 * var(--u));top:calc(-.9 * var(--u));border:calc(.8 * var(--u)) solid transparent;border-bottom-color:var(--bleu);border-top:0}
+  #e2 .bo>div{position:absolute;left:50%;bottom:0;transform:translate(-50%,50%);background:#F5F5F6;padding:0 calc(1.2 * var(--u));display:flex;align-items:center;gap:calc(1 * var(--u));white-space:nowrap}
+  #e2 .boucle{display:inline-flex;align-items:center;gap:calc(.5 * var(--u));background:var(--bleu);color:#fff;border-radius:999px;padding:calc(.4 * var(--u)) calc(1.1 * var(--u));font-size:calc(1.3 * var(--u));font-weight:600}
+  #e2 .boucle svg{width:calc(1.4 * var(--u));height:calc(1.4 * var(--u))}
+  #e2 .bo .tr{display:grid;place-items:center;width:calc(3.4 * var(--u));height:calc(3.4 * var(--u));border-radius:50%;background:#fff;border:1px solid var(--filet);color:var(--bleu)}
+  #e2 .bo .tr svg{width:calc(1.9 * var(--u));height:calc(1.9 * var(--u))}
+  /* Convertir : quatre fichiers barrés deviennent un seul fichier vert */
+  .bar{position:relative;display:inline-flex}
+  .bar img{opacity:.5}
+  .bar::after{content:"";position:absolute;left:-12%;right:-12%;top:50%;height:calc(.28 * var(--u));margin-top:calc(-.14 * var(--u));border-radius:999px;background:var(--encre);rotate:-40deg;transition:scale .5s ease .6s}
+  #e2 .cv{gap:calc(.55 * var(--u))}
+  #e2 .cv img{height:calc(2.3 * var(--u))}
+  #e2 .cv .fl{font-size:calc(2 * var(--u));padding:0 calc(.3 * var(--u))}
+  #e2 .hd .cv svg{color:var(--vert)}
+  body:not(.fixe) #e2 [data-et]:not(.vu) .bar::after{scale:0 1}
+  #e2 [data-et]{transition:opacity .6s ease,translate .6s ease}
+  body:not(.fixe) #e2 [data-et]:not(.vu){opacity:0;translate:0 calc(1.2 * var(--u))}
+  .ligne{display:flex;align-items:center;gap:calc(.6 * var(--u));font-size:calc(1.5 * var(--u));font-weight:500;white-space:nowrap}
+  .ligne i{width:calc(1 * var(--u));height:calc(1 * var(--u));border-radius:50%;background:var(--clair);flex:none}
+  .arbre{background:#fff;border:1px solid var(--filet);border-radius:calc(1.2 * var(--u));padding:calc(1.1 * var(--u)) calc(1.1 * var(--u));font-size:calc(1.7 * var(--u));font-weight:500;display:flex;flex-direction:column;gap:calc(1 * var(--u))}
+  .arbre div{display:flex;align-items:center;gap:calc(.5 * var(--u));white-space:nowrap}
+  .arbre .ic{width:calc(1.7 * var(--u));height:calc(1.7 * var(--u))}
+  .arbre .n1{padding-left:calc(1.6 * var(--u))}.arbre .n2{padding-left:calc(2.4 * var(--u));font-weight:400;font-size:calc(1.35 * var(--u))}
+  .arbre em{font-style:normal;margin-left:auto;display:flex;align-items:center;gap:calc(.35 * var(--u));color:var(--bleu);font-size:calc(1.25 * var(--u));font-weight:600;background:rgba(0,47,167,.08);border-radius:999px;padding:calc(.2 * var(--u)) calc(.7 * var(--u))}
+  .arbre em .ic{width:calc(1.5 * var(--u));height:calc(1.5 * var(--u))}
+  .conv{display:flex;flex-direction:column;gap:calc(1.1 * var(--u));font-size:calc(1.7 * var(--u));font-weight:500}
+  .conv div{display:flex;align-items:center;gap:calc(.6 * var(--u));white-space:nowrap}
+  .conv img{height:calc(2 * var(--u));width:calc(2 * var(--u));object-fit:contain}
+  .conv s{color:var(--gris)}
+  .conv .fl{color:var(--gris);font-size:calc(1.6 * var(--u));line-height:1;padding-left:calc(.5 * var(--u))}
+  .conv .ok{background:rgba(23,145,90,.1);color:var(--vert);font-weight:600;border-radius:calc(.8 * var(--u));padding:calc(.8 * var(--u)) calc(.8 * var(--u));font-size:calc(1.6 * var(--u));align-self:flex-start}
+  .conv .ok .ic{width:calc(1.8 * var(--u));height:calc(1.8 * var(--u))}
+  .gains{display:flex;flex-direction:column;gap:calc(1 * var(--u));margin-top:calc(.8 * var(--u))}
+  .gains div{font-size:calc(1.65 * var(--u));line-height:1.25;color:#3a3d44}
+  .gains b{display:block;font-size:calc(2.3 * var(--u));font-weight:600;color:var(--encre)}
+
+  .notes{position:fixed;left:50%;bottom:2.5vh;transform:translateX(-50%);width:min(92vw,1100px);max-height:64vh;overflow:auto;background:rgba(11,13,18,.94);color:#fff;border-radius:18px;padding:18px 24px;font-size:clamp(15px,1.45vw,22px);line-height:1.5;display:none;z-index:9;outline:none}
+  body.n .notes.on{display:block}
+  .notes p+p{margin-top:.6em}
+  .notes em{font-style:normal;color:#8FA8EB;font-weight:600}
+  .notes i{font-style:normal;color:#9BA1AD;font-size:.8em}
+  /* aide-mémoire : invisible au repos, visible au survol du coin, touche I */
+  .memo{position:fixed;top:0;right:0;padding:10px 10px 34px 44px;z-index:12;font-family:inherit}
+  .memo button{display:block;width:26px;height:26px;border-radius:50%;border:0;background:rgba(11,13,18,.1);color:rgba(11,13,18,.55);font:600 15px "Plus Jakarta Sans",sans-serif;cursor:pointer;opacity:0;transition:opacity .2s ease}
+  .memo:hover button,.memo.o button,.memo button:focus-visible{opacity:1}
+  .memo button:hover,.memo.o button{background:#0B0D12;color:#fff}
+  .memo ul{display:none;list-style:none;position:absolute;top:44px;right:10px;background:#0B0D12;color:#fff;border-radius:14px;padding:12px 16px;white-space:nowrap;font-size:16px;line-height:1.7;font-weight:500}
+  .memo.o ul.on{display:block}
+  .memo li::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#8FA8EB;margin-right:10px;vertical-align:middle}
+
+
+  /* ===== Deck de finale : ajouts ===== */
+  .marque svg{--lg1:#002FA7;--lg2:#3D63C9}
+  .ecran.bleu{background:var(--bleu);color:#fff}
+  .ecran.sombre{background:var(--encre);color:#fff}
+  .marque.blanc svg{--lg1:#fff;--lg2:#8FA8EB}
+  .num.blanc{color:rgba(255,255,255,.62)}
+  .cap{font-size:calc(1.5 * var(--u));font-weight:600;color:var(--gris)}
+  h2.ctr{text-align:center;align-self:center}
+  h2.dr{text-align:right;align-self:flex-end;margin-top:calc(5.4 * var(--u))}
+  .fl{color:var(--gris);font-weight:500;line-height:1}
+  /* phases génériques : un élément data-ph="n" arrive à la phase n */
+  .ecran [data-ph]{transition:opacity .8s ease,translate 1s cubic-bezier(.2,.7,.2,1),scale 1s cubic-bezier(.2,.7,.2,1)}
+  body:not(.fixe) .ecran [data-ph]:not(.vu){opacity:0}
+  /* remise à zéro d'une slide (retour, touche R) : aucune transition, sinon les éléments repartent en fondu */
+  .rz .ecran *,.rz .ecran *::before,.rz .ecran *::after{transition:none!important}
+
+  /* 1. Couverture */
+  #c .vca{position:absolute;top:var(--m);right:var(--m);height:calc(8.5 * var(--u));width:auto}
+  #c .centre{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(1.6 * var(--u))}
+  #c .titre{display:flex;align-items:center;gap:calc(2.4 * var(--u))}
+  #c .titre svg{width:calc(11 * var(--u));height:calc(11 * var(--u));overflow:visible}
+  #c h1{font-size:calc(10 * var(--u));font-weight:600;letter-spacing:-.035em;line-height:1}
+  #c .sous{font-size:calc(2.6 * var(--u));font-weight:400;color:#C9D5F5}
+  #c .sig{text-box:trim-both cap alphabetic;position:absolute;left:var(--m);bottom:var(--m);font-size:calc(1.35 * var(--u));line-height:1.55;color:#C9D5F5}
+  #c .sig b{color:#fff;font-weight:600}
+  /* couverture : dégradé doux, logo VCA gris, signature centrée en italique, date à la place du numéro */
+  .ecran.bleu#c{background:linear-gradient(45deg,#2F55C4 0%,#5F82D8 50%,#BDCBEE 100%)}
+  #c .vca{height:calc(3 * var(--u));filter:saturate(.85);opacity:.8}
+  #c .sous{color:rgba(255,255,255,.94)}
+  #c .sig{left:0;right:0;text-align:center;font-style:italic;font-size:calc(1.05 * var(--u));color:#fff}
+  #c .sig b{font-style:italic}
+  #c .sig{display:flex;flex-direction:column;align-items:center;gap:calc(.9 * var(--u));font-style:normal}
+  #c .sig .eq{display:flex;gap:calc(3.2 * var(--u))}
+  #c .sig .pers{display:flex;align-items:center;gap:calc(.9 * var(--u));font-size:calc(1.3 * var(--u))}
+  #c .sig .pers img{width:calc(4 * var(--u));height:calc(4 * var(--u));border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,.85)}
+  #c .num.blanc{color:#fff;font-size:calc(1.05 * var(--u));font-weight:400}
+  body:not(.fixe) #c .titre svg .l1:not(.vu){translate:0 calc(-3 * var(--u))}
+  body:not(.fixe) #c .titre svg .l2:not(.vu){translate:0 calc(2 * var(--u))}
+  body:not(.fixe) #c .titre svg .l3:not(.vu){translate:0 calc(4 * var(--u))}
+  body:not(.fixe) #c h1:not(.vu){translate:calc(2 * var(--u)) 0}
+  body:not(.fixe) #c .sous:not(.vu),body:not(.fixe) #c .sig:not(.vu){translate:0 calc(1.2 * var(--u))}
+  body:not(.fixe) #c .vca:not(.vu){scale:.9}
+
+  /* 4. Démo */
+  #d .scene{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(2.2 * var(--u));margin-top:calc(2.4 * var(--u))}
+  #d .fen{width:calc(80 * var(--u));background:#12151C;border-radius:calc(1.8 * var(--u));color:#fff;overflow:hidden;box-shadow:0 calc(1.4 * var(--u)) calc(4 * var(--u)) rgba(11,13,18,.22)}
+  body:not(.fixe) #d .fen:not(.vu){translate:0 calc(3 * var(--u));scale:.97}
+  #d .barre{display:flex;align-items:center;gap:calc(.7 * var(--u));padding:calc(1.1 * var(--u)) calc(1.4 * var(--u));border-bottom:1px solid rgba(255,255,255,.08)}
+  #d .barre i{width:calc(1 * var(--u));height:calc(1 * var(--u));border-radius:50%;background:#3A3F4B}
+  #d .barre span{margin-left:calc(1.2 * var(--u));display:flex;align-items:center;gap:calc(.6 * var(--u));font-size:calc(1.4 * var(--u));font-weight:600}
+  #d .barre svg{width:calc(2 * var(--u));height:calc(2 * var(--u));--lg1:#fff;--lg2:#8FA8EB}
+  #d .app{display:grid;grid-template-columns:auto 1fr}
+  #d .nav{list-style:none;padding:calc(1.6 * var(--u));border-right:1px solid rgba(255,255,255,.08);display:flex;flex-direction:column;justify-content:center;gap:calc(1.3 * var(--u))}
+  #d .nav li{display:flex;align-items:center;gap:calc(1.2 * var(--u));font-size:calc(2 * var(--u));font-weight:500;color:rgba(255,255,255,.5);padding:calc(1 * var(--u)) calc(1.8 * var(--u)) calc(1 * var(--u)) calc(1 * var(--u));border-radius:calc(1.2 * var(--u))}
+  #d .nav b{width:calc(3 * var(--u));height:calc(3 * var(--u));border-radius:50%;border:2px solid rgba(255,255,255,.25);display:grid;place-items:center;font-size:calc(1.45 * var(--u));font-weight:600}
+  #d .vues{position:relative;min-height:calc(28 * var(--u))}
+  #d .v{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:calc(1.4 * var(--u));opacity:0}
+  #d .v4{opacity:1}
+  #d .nav li:nth-child(4){background:#1F2430;color:#fff}#d .nav li:nth-child(4) b{background:var(--bleu);border-color:var(--bleu)}
+  #d .v1 img{height:calc(4.2 * var(--u))}
+  #d .v1 svg{width:calc(4.2 * var(--u));height:calc(4.2 * var(--u));color:#8FA8EB}
+  #d .v2{flex-direction:column;align-items:flex-start;justify-content:center;padding-left:calc(16 * var(--u));gap:calc(.9 * var(--u))}
+  #d .dzd{display:flex;align-items:center;gap:calc(.7 * var(--u));font-size:calc(1.7 * var(--u));font-weight:500}
+  #d .dzd svg{width:calc(2 * var(--u));height:calc(2 * var(--u));color:#8FA8EB}
+  #d .chip{display:inline-flex;align-items:center;gap:calc(.6 * var(--u));border:1px solid rgba(255,255,255,.18);border-radius:calc(.7 * var(--u));padding:calc(.45 * var(--u)) calc(.9 * var(--u));font-size:calc(1.4 * var(--u));font-weight:500;white-space:nowrap}
+  #d .chip img{height:calc(1.8 * var(--u))}
+  #d .chip.md{border-color:#127A4B;color:#fff;background:#127A4B;font-weight:600}
+  #d .pile{display:flex;flex-direction:column;gap:calc(.6 * var(--u));align-items:flex-start}
+  #d .v3 .fl{color:rgba(255,255,255,.5);font-size:calc(3 * var(--u))}
+  #d .v4{flex-direction:column;gap:calc(1.2 * var(--u))}
+  #d .q{background:#2A3040;border-radius:calc(1.3 * var(--u)) calc(1.3 * var(--u)) calc(1.3 * var(--u)) calc(.25 * var(--u));padding:calc(.9 * var(--u)) calc(1.4 * var(--u));font-size:calc(1.9 * var(--u));font-weight:500;align-self:center;translate:calc(-6 * var(--u)) 0}
+  #d .r{background:var(--bleu);border-radius:calc(1.3 * var(--u)) calc(1.3 * var(--u)) calc(.25 * var(--u)) calc(1.3 * var(--u));padding:calc(.9 * var(--u)) calc(1.4 * var(--u));font-size:calc(1.9 * var(--u));font-weight:600;translate:calc(6 * var(--u)) 0}
+  #d .bt{display:inline-flex;align-items:center;font-size:calc(1.6 * var(--u));font-weight:600;color:#fff;background:var(--bleu);border-radius:999px;padding:calc(1 * var(--u)) calc(2.2 * var(--u));text-decoration:none}
+  #d .bt[hidden]{display:none}
+  @media (prefers-reduced-motion:no-preference){
+    body:not(.fixe) #d.on .v{animation:vue 12s infinite both}
+    body:not(.fixe) #d.on .nav li{animation:pas 12s infinite both}
+    body:not(.fixe) #d.on .nav li b{animation:pasb 12s infinite both}
+    #d .v1,#d .nav li:nth-child(1),#d .nav li:nth-child(1) b{animation-delay:.3s!important}
+    #d .v2,#d .nav li:nth-child(2),#d .nav li:nth-child(2) b{animation-delay:3.3s!important}
+    #d .v3,#d .nav li:nth-child(3),#d .nav li:nth-child(3) b{animation-delay:6.3s!important}
+    #d .v4,#d .nav li:nth-child(4),#d .nav li:nth-child(4) b{animation-delay:9.3s!important}
+  }
+  @keyframes vue{0%{opacity:0;translate:0 calc(.8 * var(--u))}5%,22%{opacity:1;translate:0 0}26%,100%{opacity:0;translate:0 0}}
+  @keyframes pas{0%,26%,100%{background:transparent;color:rgba(255,255,255,.5)}4%,22%{background:#1F2430;color:#fff}}
+  @keyframes pasb{0%,26%,100%{background:transparent;border-color:rgba(255,255,255,.25)}4%,22%{background:#002FA7;border-color:#002FA7}}
+
+  /* 5. Marché */
+  /* deux chiffres nus, sur la même ligne de base, séparés par un filet vertical */
+  #m .corps2{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;align-content:center;margin-top:calc(2 * var(--u))}
+  #m .col{display:flex;flex-direction:column;align-items:flex-start;gap:calc(1.8 * var(--u));padding:calc(1.4 * var(--u)) 0}
+  #m .col+.col{border-left:1px solid var(--filet);padding-left:calc(6 * var(--u))}
+  #m .ics{display:flex;align-items:flex-end;gap:calc(2 * var(--u));height:calc(9 * var(--u));margin-bottom:calc(1 * var(--u))}
+  #m .ics svg{width:calc(9 * var(--u));height:calc(9 * var(--u));color:var(--bleu)}
+  #m .tiers svg{--pl:#F5F5F6}
+  #m .tiers svg+svg{opacity:.3}
+  #m .col b{font-size:calc(4.4 * var(--u));font-weight:600;line-height:1;letter-spacing:-.03em;color:var(--bleu);white-space:nowrap}
+  #m .col>span{font-size:calc(2.7 * var(--u));line-height:1.3;white-space:nowrap}
+  body:not(.fixe) #m .c1:not(.vu){translate:calc(-3 * var(--u)) 0}
+  body:not(.fixe) #m .c2:not(.vu){translate:calc(3 * var(--u)) 0}
+
+  /* 6. Positionnement : comparaison en deux colonnes */
+  #p .duo{flex:1;min-height:0;display:grid;grid-template-columns:auto auto;justify-content:center;gap:calc(3 * var(--u));align-content:center;align-items:center;margin-top:calc(2 * var(--u))}
+  #p .cote{border-radius:calc(2 * var(--u));padding:calc(2.8 * var(--u)) calc(3.2 * var(--u));display:flex;flex-direction:column;gap:calc(2.4 * var(--u))}
+  #p .eux{background:#fff;border:1px solid var(--filet)}
+  #p .nous{background:var(--bleu);color:#fff}
+  #p .tt{display:flex;align-items:center;gap:calc(1 * var(--u));font-size:calc(2.6 * var(--u));font-weight:600;letter-spacing:-.015em;white-space:nowrap}
+  #p .tt svg{width:calc(3.2 * var(--u));height:calc(3.2 * var(--u));flex:none}
+  #p .eux .tt{color:var(--encre)}
+  #p .eux .tt svg{color:var(--gris)}
+  #p .nous .tt svg{--lg1:#fff;--lg2:#8FA8EB}
+  #p .logos{display:flex;gap:calc(1.3 * var(--u));align-items:center}
+  #p .pt{display:flex;align-items:center;gap:calc(.8 * var(--u));background:#F5F5F6;border:1px solid var(--filet);border-radius:calc(1.2 * var(--u));padding:calc(.9 * var(--u)) calc(1.4 * var(--u));font-size:calc(2.2 * var(--u));font-weight:600;white-space:nowrap}
+  #p .pt img{height:calc(2.8 * var(--u));width:auto}
+  #p .pt img.wm{height:calc(2.8 * var(--u))}
+  #p .nous ul{list-style:none;display:flex;flex-direction:column;gap:calc(1.3 * var(--u));font-size:calc(2.2 * var(--u));font-weight:500}
+  #p .nous li{display:flex;align-items:center;gap:calc(1 * var(--u));white-space:nowrap}
+  #p .nous li svg,#p .nous li .bar,#p .nous li img{width:calc(2.6 * var(--u));height:calc(2.6 * var(--u));color:#fff;flex:none}
+  #p .nous li .ref{color:#5BD69A}
+  #p .nous li .bar svg{width:100%;height:100%;opacity:.45}
+  #p .nous li .bar::after{background:#fff}
+  body:not(.fixe) #p .eux:not(.vu){translate:calc(-3 * var(--u)) 0}
+  body:not(.fixe) #p .nous:not(.vu){translate:calc(3 * var(--u)) 0}
+
+  /* 7. Business model */
+  #b .corps2{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:calc(6 * var(--u));margin-top:calc(2 * var(--u))}
+  #b .prix{display:flex;align-items:stretch;gap:calc(1.6 * var(--u))}
+  #b .prix .fl{font-size:calc(3 * var(--u));margin-top:calc(7.2 * var(--u));align-self:flex-start}
+  #b .pr{flex:1;border-radius:calc(1.8 * var(--u));padding:calc(3.2 * var(--u)) calc(2.8 * var(--u));display:flex;flex-direction:column;gap:calc(1.4 * var(--u))}
+  #b .pr b{font-size:calc(4.4 * var(--u));font-weight:600;letter-spacing:-.03em;line-height:1;white-space:nowrap}
+  #b .pr b small{font-size:.48em;font-weight:500;letter-spacing:0;margin-left:.3em}
+  #b .pr>span:last-child{font-size:calc(2 * var(--u));line-height:1.3;text-wrap:balance}
+  #b .p1{background:#fff;border:1px solid var(--filet)}
+  #b .p2{background:var(--encre);color:#fff}
+  #b .p3{background:var(--bleu);color:#fff}
+  #b .p2 .cap,#b .p3 .cap{color:rgba(255,255,255,.7)}
+  #b .gtm{display:flex;align-items:center;gap:calc(3 * var(--u))}
+  #b .it{display:flex;align-items:center;gap:calc(1.2 * var(--u))}
+  #b .it svg{width:calc(4.6 * var(--u));height:calc(4.6 * var(--u));color:var(--bleu);flex:none}
+  #b .it b{display:block;white-space:nowrap;font-size:calc(2.1 * var(--u));font-weight:600}
+  #b .it span{display:block;font-size:calc(1.6 * var(--u));color:var(--gris);margin-top:calc(.3 * var(--u))}
+  #b .hyp{margin-left:auto;display:inline-flex;align-items:center;gap:calc(.7 * var(--u));background:#E6E7EB;border-radius:999px;padding:calc(.8 * var(--u)) calc(1.4 * var(--u));font-size:calc(1.4 * var(--u));font-weight:600;white-space:nowrap}
+  #b .hyp svg{width:calc(1.7 * var(--u));height:calc(1.7 * var(--u));color:var(--gris)}
+  body:not(.fixe) #b .prix>:not(.vu){translate:calc(-2.5 * var(--u)) 0}
+  body:not(.fixe) #b .gtm:not(.vu){translate:0 calc(2 * var(--u))}
+
+  /* 8. Équipe */
+  #q .eq{flex:1;min-height:0;display:flex;justify-content:center;align-items:center;gap:calc(7 * var(--u));margin-top:calc(2 * var(--u))}
+  #q figure{display:flex;flex-direction:column;align-items:center;text-align:center;gap:calc(2.4 * var(--u))}
+  #q figure img{width:calc(23 * var(--u));height:calc(23 * var(--u));border-radius:50%;object-fit:cover;display:block}
+  #q figcaption{display:flex;flex-direction:column;align-items:center;gap:calc(1 * var(--u))}
+  #q figcaption b{font-size:calc(3.4 * var(--u));font-weight:600;line-height:1.15}
+  #q .role{font-size:calc(2.6 * var(--u));font-weight:600;color:var(--bleu)}
+  #q figcaption small{font-size:calc(2 * var(--u));color:var(--gris)}
+  body:not(.fixe) #q figure:not(.vu){translate:0 calc(2.5 * var(--u))}
+
+  /* 9. Closing et demande */
+  #f .fin2{flex:1;min-height:0;display:grid;grid-template-columns:1fr auto;gap:calc(3 * var(--u));align-items:center;margin-top:calc(3 * var(--u))}
+  #f .g{display:flex;flex-direction:column;gap:calc(4.4 * var(--u))}
+  #f .phr{font-size:calc(5.8 * var(--u));line-height:1.08;letter-spacing:-.03em}
+  #f .phr i{white-space:nowrap}
+  #f .phr i{font-style:normal;color:#8FA8EB}
+  #f .dem{background:#fff;color:var(--encre);border-radius:calc(2 * var(--u));padding:calc(2.8 * var(--u)) calc(3 * var(--u));display:flex;flex-direction:column;gap:calc(1.2 * var(--u));width:calc(30 * var(--u))}
+  #f .dem .qui{font-size:calc(1.8 * var(--u));font-weight:500;color:var(--gris)}
+  #f .dem b{font-size:calc(5.4 * var(--u));line-height:1;font-weight:600;color:var(--bleu);letter-spacing:-.03em}
+  #f .dem p{font-size:calc(2.1 * var(--u));line-height:1.3;font-weight:500;text-wrap:balance}
+  #f .dem .ou{font-size:calc(1.8 * var(--u));font-weight:500;color:var(--gris);padding-top:calc(1.2 * var(--u));border-top:1px solid var(--filet);text-wrap:balance}
+  body:not(.fixe) #f .phr:not(.vu){translate:0 calc(2.5 * var(--u))}
+  body:not(.fixe) #f .dem:not(.vu){translate:calc(3 * var(--u)) 0}
+
+  /* 10. Merci */
+  #x .merci{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(2 * var(--u))}
+  #x .merci h2{font-size:calc(11 * var(--u));letter-spacing:-.04em}
+  #x .merci p{font-size:calc(2.4 * var(--u));color:var(--gris)}
+  body:not(.fixe) #x .merci>:not(.vu){scale:.94}
+  /* fermeture : un cercle noir se referme sur le texte (état final = cercle fermé) */
+  #x .merci{position:relative}
+  #x .merci>*{position:relative;z-index:1}
+  #x .merci::before{content:"";position:absolute;left:50%;top:50%;width:calc(40 * var(--u));height:calc(40 * var(--u));translate:-50% -50%;border-radius:50%;box-shadow:0 0 0 300vmax var(--encre);pointer-events:none;z-index:0}
+  #x .num{z-index:1;color:rgba(255,255,255,.62)}
+  #x .marque{z-index:1;color:#fff}
+  #x .marque svg{--lg1:#fff;--lg2:#8FA8EB}
+  @media (prefers-reduced-motion:no-preference){
+    body:not(.fixe) #x.on .merci::before{animation:iris 1.6s cubic-bezier(.65,0,.35,1) 1.2s both}
+    body:not(.fixe) #x.on .num{animation:numx 1.6s cubic-bezier(.65,0,.35,1) 1.2s both}
+    body:not(.fixe) #x.on .marque{animation:mqx 1.6s cubic-bezier(.65,0,.35,1) 1.2s both}
+    body:not(.fixe) #x.on .marque svg{animation:mqs 1.6s cubic-bezier(.65,0,.35,1) 1.2s both}
+  }
+  @keyframes iris{from{width:190vmax;height:190vmax}}
+  @keyframes numx{from{color:var(--gris)}}
+  @keyframes mqx{from{color:#0B0D12}}
+  @keyframes mqs{from{--lg1:#002FA7;--lg2:#3D63C9}}
+  @property --lg1{syntax:'<color>';inherits:true;initial-value:#002FA7}
+  @property --lg2{syntax:'<color>';inherits:true;initial-value:#3D63C9}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="dos" viewBox="0 0 24 24"><path d="M2 6.5A2.5 2.5 0 0 1 4.5 4h4.2l2.3 2.5h8.5A2.5 2.5 0 0 1 22 9v8.5a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 17.5z" fill="#002FA7"/></symbol>
+  <symbol id="fic" viewBox="0 0 24 24"><path d="M6 2.5h8l5 5V20a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 20V4a1.5 1.5 0 0 1 1-1.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.5 12.5h7M8.5 16h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="oeil" viewBox="0 0 24 24"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="currentColor"/></symbol>
+
+  <symbol id="bf" viewBox="0 0 64 64"><path d="M32 8L56 20L32 32L8 20Z" style="fill:var(--lg1,#002FA7)"/><path d="M10 32L32 43L54 32M10 43L32 54L54 43" fill="none" style="stroke:var(--lg2,#3D63C9)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="coche" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="pme" viewBox="0 0 24 24"><path d="M4 21V5.5A1.5 1.5 0 0 1 5.5 4h8A1.5 1.5 0 0 1 15 5.5V9h3.5A1.5 1.5 0 0 1 20 10.5V21z" fill="currentColor"/><path d="M7.5 8h4M7.5 11.5h4M7.5 15h4" style="stroke:var(--pl,#002FA7)" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="pers" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="dossier"viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="currentColor"/></symbol>
+</svg>
+
+<!-- 1. Couverture -->
+<div class="ecran bleu on" id="c"><div>
+  <img class="vca" src="assets/vca2-logo.png" alt="Vibe Coding Arena II" data-ph="1">
+  <div class="centre">
+    <div class="titre">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path class="l1" data-ph="1" d="M32 8L56 20L32 32L8 20Z" fill="#fff"/><path class="l2" data-ph="1" d="M10 32L32 43L54 32" fill="none" stroke="#8FA8EB" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path class="l3" data-ph="1" d="M10 43L32 54L54 43" fill="none" stroke="#8FA8EB" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <h1 data-ph="1">Brainfold</h1>
+    </div>
+    <p class="sous" data-ph="1">Vos documents rangés, vos agents IA répondent juste.</p>
+  </div>
+  <div class="sig" data-ph="1"><b>Out of Context</b><div class="eq"><span class="pers"><img src="assets/equipe/valentin.jpg" alt="">Valentin Carlu</span><span class="pers"><img src="assets/equipe/nathan.jpg" alt="">Nathan Fraysse</span><span class="pers"><img src="assets/equipe/sofian-profil.jpg" alt="">Sofian Chtioui</span></div></div>
+  <span class="num blanc">06/12/2026</span>
+</div></div>
+
+<!-- 2. Le problème (partie 1 / 8), repris du deck de battle -->
+<div class="ecran" id="e1"><div>
+  <span class="marque"><img class="mq-vca" src="assets/vca2-logo.png" alt="Vibe Coding Arena II"><i class="mq-sep"></i><svg viewBox="0 0 64 64"><use href="#bf"/></svg>Brainfold</span>
+  <h2>Les agents IA travaillent<br>sur une mauvaise base.</h2>
+  <div class="corps"><i class="sep"></i>
+    <div class="stats">
+      <div class="stat"><b><i>≈</i>80&#160;%</b><p>des données d'une entreprise sont des documents et des fichiers.</p>
+        <div class="lg"><img src="assets/types/pdf.svg" alt="PDF"><img src="assets/types/word.svg" alt="Word"><img src="assets/types/excel.svg" alt="Excel"><img src="assets/types/powerpoint.svg" alt="PowerPoint"><img src="assets/types/outlook.svg" alt="Outlook"><img src="assets/types/gmail.svg" alt="Gmail"></div></div>
+      <div class="stat"><b><i class="pl">Plus de</i>6<small>sur 10</small></b><p>entreprises ne sont pas sûres de bien gérer leurs données pour l'IA.</p></div>
+    </div>
+    <div class="cas">
+      <small>Ce que trouve un agent IA</small>
+      <span class="th"><span>Nom</span><span>Modifié par</span></span>
+      <div class="f"><span class="nm"><img src="assets/types/pdf.svg" alt="">devis-dupont.pdf</span><span class="au"><img src="assets/avatars/galerie-03-96.jpg" alt="">Marc</span></div>
+      <div class="f"><span class="nm"><img src="assets/types/pdf.svg" alt="">devis-dupont (1).pdf</span><span class="au"><img src="assets/avatars/galerie-07-96.jpg" alt="">Sophie</span></div>
+      <div class="f"><span class="nm"><img src="assets/types/word.svg" alt="">Devis Dupont (2).docx</span><span class="au"><img src="assets/avatars/galerie-12-96.jpg" alt="">Karim</span></div>
+      <div class="f"><span class="nm"><img src="assets/types/word.svg" alt="">Devis Dupont FINAL v3.docx</span><span class="au"><img src="assets/avatars/galerie-18-96.jpg" alt="">Léa</span></div>
+      <p class="pq"><b>Lequel est le bon&#160;?</b></p>
+    </div>
+  </div>
+  <p class="src">Source : Gartner (2026)</p><span class="num">2 / 10</span>
+</div></div>
+
+<!-- 3. La solution : schéma allégé propre à ce deck, un seul fil (le devis Dupont) -->
+<div class="ecran" id="e2"><div>
+  <span class="marque"><img class="mq-vca" src="assets/vca2-logo.png" alt="Vibe Coding Arena II"><i class="mq-sep"></i><svg viewBox="0 0 64 64"><use href="#bf"/></svg>Brainfold</span>
+  <h2>Quatre étapes,<br>un seul bon fichier.</h2>
+  <div class="flux"><div class="sc" id="z2"><div class="et4">
+    <div class="hd" style="grid-column:1" data-et="1"><span class="ti"><i>1.</i> Récupérer</span>
+      <span class="lg"><img src="assets/gdrive.svg" alt="Google Drive"><img src="assets/onedrive.svg" alt="OneDrive"><img src="assets/sharepoint.svg" alt="SharePoint"><img src="assets/dropbox.svg" alt="Dropbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2 19h20"/></svg></span></div>
+    <div class="hd" style="grid-column:3" data-et="2"><span class="ti"><i>2.</i> Structurer</span>
+      <span class="lg"><svg><use href="#dossier"/></svg><svg><use href="#oeil"/></svg></span></div>
+    <div class="hd" style="grid-column:5" data-et="3"><span class="ti"><i>3.</i> Convertir</span>
+      <span class="lg cv"><span class="bar"><img src="assets/types/pdf.svg" alt=""></span><span class="bar"><img src="assets/types/pdf.svg" alt=""></span><span class="bar"><img src="assets/types/word.svg" alt=""></span><span class="bar"><img src="assets/types/word.svg" alt=""></span><span class="fl">→</span><svg><use href="#fic"/></svg></span></div>
+    <div class="hd" style="grid-column:7" data-et="4"><span class="ti"><i>4.</i> Utiliser</span>
+      <span class="lg"><img src="assets/copilot.svg" alt="Copilot"><img src="assets/chatgpt.svg" alt="ChatGPT"><img src="assets/claude.svg" alt="Claude"><img src="assets/mistral.svg" alt="Mistral"></span></div>
+
+    <div class="fil vrac" style="grid-column:1" data-et="1">
+      <span class="ch"><img src="assets/types/pdf.svg" alt="">devis-dupont.pdf</span>
+      <span class="ch"><img src="assets/types/pdf.svg" alt="">devis-dupont (1).pdf</span>
+      <span class="ch"><img src="assets/types/word.svg" alt="">Devis Dupont (2).docx</span>
+      <span class="ch"><img src="assets/types/word.svg" alt="">Devis Dupont FINAL v3.docx</span></div>
+    <span class="fle" style="grid-column:2" data-et="2">→</span>
+    <div class="fil dos" style="grid-column:3" data-et="2">
+      <span class="tt"><svg style="color:var(--bleu)"><use href="#dossier"/></svg>Client Dupont</span>
+      <span class="ics"><img src="assets/types/pdf.svg" alt=""><img src="assets/types/pdf.svg" alt=""><img src="assets/types/word.svg" alt=""><img src="assets/types/word.svg" alt=""></span>
+      <span class="acc"><svg><use href="#oeil"/></svg>Équipe commerciale</span></div>
+    <span class="fle" style="grid-column:4" data-et="3">→</span>
+    <div class="fil" style="grid-column:5" data-et="3"><span class="un"><svg><use href="#fic"/></svg>Devis Dupont</span></div>
+    <span class="fle" style="grid-column:6" data-et="4">→</span>
+    <div class="fil qr" style="grid-column:7" data-et="4">
+      <span class="jul"><svg><use href="#pers"/></svg>Julien, commercial</span>
+      <span class="bul">Le dernier devis Dupont&#160;?</span>
+      <span class="rep">12&#160;400&#160;€, envoyé le 14 mars.</span>
+      <span class="gain"><svg><use href="#coche"/></svg>1 fichier ouvert au lieu de 4</span></div>
+
+    <div class="bo" data-et="5"><div><span class="tr"><svg><use href="#fic"/></svg></span><span class="boucle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-14 5.3M4 12a8 8 0 0 1 14-5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg>En continu</span><span class="tr"><svg><use href="#pers"/></svg></span></div></div>
+  </div></div></div>
+
+  <span class="num">3 / 10</span>
+</div></div>
+
+<!-- 4. La démo live (partie 3 / 8) : le produit tourne dans son propre onglet -->
+<div class="ecran" id="d"><div>
+  <span class="marque"><img class="mq-vca" src="assets/vca2-logo.png" alt="Vibe Coding Arena II"><i class="mq-sep"></i><svg viewBox="0 0 64 64"><use href="#bf"/></svg>Brainfold</span>
+  <h2 class="ctr">Démo en direct</h2>
+  <div class="scene">
+    <div class="fen" data-ph="1">
+      <div class="barre"><i></i><i></i><i></i><span><svg viewBox="0 0 64 64"><use href="#bf"/></svg>Brainfold</span></div>
+      <div class="app">
+        <ol class="nav"><li><b>1</b>Récupérer</li><li><b>2</b>Structurer</li><li><b>3</b>Convertir</li><li><b>4</b>Utiliser</li></ol>
+        <div class="vues">
+          <div class="v v1"><img src="assets/gdrive.svg" alt="Google Drive"><img src="assets/onedrive.svg" alt="OneDrive"><img src="assets/sharepoint.svg" alt="SharePoint"><img src="assets/dropbox.svg" alt="Dropbox">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2 19h20"/></svg></div>
+          <div class="v v2">
+            <div class="dzd"><svg><use href="#dossier"/></svg>commercial</div>
+            <div class="dzd" style="padding-left:calc(2 * var(--u))"><svg><use href="#dossier"/></svg>clients</div>
+            <div class="dzd" style="padding-left:calc(4 * var(--u))"><svg><use href="#dossier"/></svg>dupont-sa</div>
+            <div class="dzd" style="padding-left:calc(6 * var(--u))"><svg><use href="#dossier"/></svg>devis</div></div>
+          <div class="v v3"><div class="pile"><span class="chip"><img src="assets/types/pdf.svg" alt="">devis-dupont.pdf</span><span class="chip"><img src="assets/types/pdf.svg" alt="">devis-dupont (1).pdf</span><span class="chip"><img src="assets/types/word.svg" alt="">Devis Dupont (2).docx</span><span class="chip"><img src="assets/types/word.svg" alt="">Devis Dupont FINAL v3.docx</span></div><span class="fl">→</span><span class="chip md">2026-03-devis-dupont.md</span></div>
+          <div class="v v4"><span class="q">Le dernier devis Dupont&#160;?</span><span class="r">12&#160;400&#160;€, envoyé le 14 mars.</span></div>
+        </div>
+      </div>
+    </div>
+    <a class="bt" id="lien-demo" hidden target="_blank" rel="noopener">Ouvrir la démo</a>
+  </div>
+  <span class="num">4 / 10</span>
+</div></div>
+
+<!-- 5. Pourquoi maintenant, le marché -->
+<div class="ecran" id="m"><div>
+  <span class="marque"><img class="mq-vca" src="assets/vca2-logo.png" alt="Vibe Coding Arena II"><i class="mq-sep"></i><svg viewBox="0 0 64 64"><use href="#bf"/></svg>Brainfold</span>
+  <h2 class="dr">Une PME sur trois paie déjà l'IA.</h2>
+  <div class="corps2">
+    <div class="col c1" data-ph="1"><div class="ics tiers"><svg><use href="#pme"/></svg><svg><use href="#pme"/></svg><svg><use href="#pme"/></svg></div><b>32&#160;%</b><span>des PME ont une IA payante</span></div>
+    <div class="col c2" data-ph="2"><div class="ics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10l4-3v14M9 21V4l10 4v13M12 10h4M12 13.5h4M12 17h4"/></svg></div><b>2&#160;265</b><span>bureaux d'études<br>de 20 à 249 salariés</span></div>
+  </div>
+  <p class="src">Sources : France Num, baromètre 2026 ; Recherche d'entreprises (base Sirene), code 71.12B, (consultés le 06/12/2026)</p><span class="num">5 / 10</span>
+</div></div>
+
+<!-- 6. Positionnement : comparaison en deux colonnes, lisible sans légende -->
+<div class="ecran" id="p"><div>
+  <span class="marque"><img class="mq-vca" src="assets/vca2-logo.png" alt="Vibe Coding Arena II"><i class="mq-sep"></i><svg viewBox="0 0 64 64"><use href="#bf"/></svg>Brainfold</span>
+  <h2 class="ctr">Brainfold range<br>avant que l'agent cherche.</h2>
+  <div class="duo">
+    <div class="cote eux" data-ph="1"><span class="tt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10" cy="10" r="6"/><path d="M14.5 14.5L20 20"/></svg>Ils cherchent<br>dans le désordre</span>
+      <div class="logos"><div class="pt"><img src="assets/copilot.svg" alt="">Copilot</div><div class="pt"><img class="wm" src="assets/glean.svg" alt="Glean"></div></div></div>
+    <div class="cote nous" data-ph="1"><span class="tt"><svg viewBox="0 0 64 64"><use href="#bf"/></svg>Brainfold</span>
+      <ul><li><svg class="ref"><use href="#fic"/></svg>Une version de référence</li><li><span class="bar"><svg><use href="#fic"/></svg></span>Doublons et anciennes versions écartés</li><li><svg><use href="#dossier"/></svg>Originaux intacts</li><li><img src="assets/copilot.svg" alt="">Marche avec Copilot</li></ul></div>
+  </div>
+  <p class="src">Sources : sites de Microsoft et de Glean (consultés le 05/12/2026)</p><span class="num">6 / 10</span>
+</div></div>
+
+<!-- 7. Business model (partie 6 / 8) -->
+<div class="ecran" id="b"><div>
+  <span class="marque"><img class="mq-vca" src="assets/vca2-logo.png" alt="Vibe Coding Arena II"><i class="mq-sep"></i><svg viewBox="0 0 64 64"><use href="#bf"/></svg>Brainfold</span>
+  <h2>Un audit d'abord,<br>un abonnement ensuite.</h2>
+  <div class="corps2">
+    <div class="prix">
+      <div class="pr p1" data-ph="1"><span class="cap">Audit</span><b>1&#160;500&#160;€</b><span>testé sur 500 de vos fichiers</span></div>
+      <span class="fl" data-ph="2">→</span>
+      <div class="pr p2" data-ph="2"><span class="cap">Mise en place</span><b>12&#160;000&#160;€</b><span>quelques jours chez vous</span></div>
+      <span class="fl" data-ph="3">→</span>
+      <div class="pr p3" data-ph="3"><span class="cap">Abonnement</span><b>1&#160;200&#160;€<small>/ mois</small></b><span>prix fixe,<br>pas par salarié</span></div>
+    </div>
+    <div class="gtm" data-ph="4">
+      <div class="it"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="11" height="18" rx="1.5"/><path d="M15 9h4a1 1 0 0 1 1 1v11H15M7.5 7h4M7.5 11h4M7.5 15h4M3 21h18"/></svg><div><b>Bureaux d'études</b><span>20 à 249 salariés</span></div></div>
+      <div class="it"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><div><b>Prestataires informatiques</b><span>nous cherchons des revendeurs</span></div></div>
+      <span class="hyp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5h.01"/></svg>Aucun client encore, prix à tester</span>
+    </div>
+  </div>
+  <span class="num">7 / 10</span>
+</div></div>
+
+<!-- 8. L'équipe (partie 7 / 8) -->
+<div class="ecran" id="q"><div>
+  <span class="marque"><img class="mq-vca" src="assets/vca2-logo.png" alt="Vibe Coding Arena II"><i class="mq-sep"></i><svg viewBox="0 0 64 64"><use href="#bf"/></svg>Brainfold</span>
+  <h2 class="ctr">Out of Context</h2>
+  <div class="eq">
+    <figure data-ph="1"><img src="assets/equipe/valentin.jpg" alt="Valentin Carlu"><figcaption><b>Valentin Carlu</b><span class="role">Capitaine, produit</span><small>BUT Informatique, IUT de Lens</small></figcaption></figure>
+    <figure data-ph="1"><img src="assets/equipe/nathan.jpg" alt="Nathan Fraysse"><figcaption><b>Nathan Fraysse</b><span class="role">Développement</span><small>BUT Informatique, IUT de Lens</small></figcaption></figure>
+    <figure data-ph="1"><img src="assets/equipe/sofian.jpg" alt="Sofian Chtioui"><figcaption><b>Sofian Chtioui</b><span class="role">Business</span><small>BUT TC, IUT de Roubaix</small></figcaption></figure>
+  </div>
+  <span class="num">8 / 10</span>
+</div></div>
+
+<!-- 9. Le closing et la demande (partie 8 / 8) -->
+<div class="ecran sombre" id="f"><div>
+  <span class="marque blanc"><img class="mq-vca" src="assets/vca2-logo.png" alt="Vibe Coding Arena II"><i class="mq-sep"></i><svg viewBox="0 0 64 64"><use href="#bf"/></svg>Brainfold</span>
+  <div class="fin2">
+    <div class="g">
+      <h2 class="phr" data-ph="1">Vos agents IA<br><i>arrêtent de deviner.</i></h2>
+    </div>
+    <div class="dem" data-ph="2"><span class="qui">Notre demande</span><b>3</b><p>mises en relation avec des bureaux d'études</p><span class="ou">Ou le vôtre&#160;: venez nous voir.</span></div>
+  </div>
+  <span class="num blanc">9 / 10</span>
+</div></div>
+
+<!-- 10. Merci (pendant les questions) -->
+<div class="ecran" id="x"><div>
+  <span class="marque"><img class="mq-vca" src="assets/vca2-logo.png" alt="Vibe Coding Arena II"><i class="mq-sep"></i><svg viewBox="0 0 64 64"><use href="#bf"/></svg>Brainfold</span>
+  <div class="merci"><h2 data-ph="1">Merci.</h2><p data-ph="1">À vos questions</p></div>
+  <span class="num">10 / 10</span>
+</div></div>
+
+<div class="memo">
+  <ul class="on"><li>Attendre le silence</li><li>Sourire, puis flèche</li></ul>
+  <ul><li>Question au public</li><li>Dossier en bazar</li><li>Agent : cherche seul</li><li>80 % (entre 70 et 90)</li><li>63 % sans bonnes pratiques</li><li>4 devis Dupont</li><li>« C'est là qu'arrive Brainfold »</li></ul>
+  <ul><li>Récupérer</li><li>Structurer : qui voit quoi</li><li>Convertir : une seule version</li><li>Julien, commercial, demande le devis</li><li>Utiliser : 1 fichier au lieu de 4</li><li>En continu : rangé, un responsable corrige</li><li>« On vous montre »</li></ul>
+  <ul><li>Sources, doublons</li><li>Structure, je choisis qui a accès</li><li>Version de référence, autres écartées</li><li>Choix technique : Markdown, tout agent</li><li>Copie, originaux intacts</li><li>Julien, commercial : 9 900 puis 12 400 €</li><li>Nouveau fichier : rangé</li><li>Entreprise et fichiers fictifs</li><li>« Qui va payer pour ça ? »</li></ul>
+  <ul><li>Une PME sur trois paie</li><li>Cible : 20 à 249 salariés</li><li>≈ 2 300 en France</li></ul>
+  <ul><li>Cherchent tel quel</li><li>Glean : grands groupes</li><li>Nous : on range avant</li><li>Version de référence</li><li>Doublons écartés</li><li>Originaux intacts</li><li>Marche avec Copilot</li></ul>
+  <ul><li>Audit 1 500 €, 500 fichiers</li><li>Mise en place 12 000 €</li><li>Abonnement 1 200 € / mois</li><li>≈ 28 000 € par client, an 1</li><li>On cherche des revendeurs</li><li>Pas de client, hypothèses</li></ul>
+  <ul><li>Deux devs, Lens</li><li>Business, Roubaix</li><li>Company Brain : ils construisent, je vends</li></ul>
+  <ul><li>En 32 heures : outil, prix, cible</li><li>La démo tourne, IA à brancher</li><li>3 mises en relation</li><li>« Venez nous voir »</li><li>Phrase finale, merci</li></ul>
+  <ul><li>Une réponse courte</li><li>Une seule voix</li><li>Audit : notre test</li><li>Microsoft : en partie, pas réglé</li><li>Données : navigateur, fictives, originaux intacts</li><li>1 200 € : recalé après l'audit</li><li>Version : la plus récente, du responsable</li><li>Réponses préparées, pas d'IA</li><li>Droits : les plus stricts, à construire</li><li>Microsoft : outils, pas le rangement fait</li></ul>
+</div>
+
+<!-- Notes orateur (touche N) : ce que Sofian dit, modifiables, gardées dans le navigateur. Durées visées : 4 min 40 au total, 20 s de marge. -->
+<div class="notes on" data-k="finale-n1-v4" contenteditable="true" spellcheck="false">
+  <p><i>(0 s : couverture affichée pendant l'installation, on commence à la slide suivante. Total visé : 4 min 40, démo comprise)</i></p>
+</div>
+<div class="notes" data-k="finale-n2-v7" contenteditable="true" spellcheck="false">
+  <p><i>(50 s, pause comprise)</i> <em>« Qui ici a déjà posé une question simple à un agent IA, attendu, et reçu une réponse fausse ? »</em> <i>(pause)</i></p>
+  <p>« Le problème, c'est le dossier en bazar. Un agent, c'est une IA qui va chercher elle-même dans vos fichiers. Et ces fichiers, c'est environ 80 % des données d'une entreprise : selon les études, entre 70 et 90 %.</p>
+  <p>Sauf qu'ils sont mal rangés. 63 % des organisations n'ont pas, ou ne savent pas si elles ont, les bonnes pratiques de gestion des données pour l'IA. Prenez Julien, commercial. Il demande à son agent le dernier devis Dupont, et l'agent trouve quatre fichiers. Lequel est le bon ? Il ne sait pas, alors il se trompe. C'est là qu'arrive Brainfold. »</p>
+</div>
+<div class="notes" data-k="finale-n3-v7" contenteditable="true" spellcheck="false">
+  <p><i>(25 s)</i> « Avec <em>Brainfold</em>, on range vos fichiers et l'agent trouve le bon. Quatre étapes. <em>Récupérer</em> : on prend vos fichiers, où qu'ils soient. <em>Structurer</em> : on range par service et par client, et on choisit qui voit quoi. <em>Convertir</em> : on garde une seule version de chaque document. <em>Utiliser</em> : votre agent ouvre un seul fichier au lieu de quatre. <em>En continu</em> : un nouveau fichier arrive, Brainfold le range. <em>On vous montre.</em> »</p>
+</div>
+<div class="notes" data-k="finale-n4-v7" contenteditable="true" spellcheck="false">
+  <p><i>(1 min 25, touche D ou onglet de la démo ; si l'app ne répond pas, rester sur cette slide et dire le même texte)</i> « Voici Brainfold, avec des fichiers Word, Excel et PDF éparpillés sur plusieurs drives.</p>
+  <p>Première étape, je branche les sources. Les doublons et les anciennes versions sont repérés.</p>
+  <p>Deuxième étape, je crée la structure. Un dossier par service, un sous-dossier par client. Et pour chaque dossier, je choisis qui a accès.</p>
+  <p>Troisième étape, la conversion. On garde la version de référence, les autres sont écartées. Choix technique : chaque fichier devient un texte Markdown, que n'importe quel agent lit, donc on ne dépend d'aucune marque d'IA. On travaille sur une copie, donc les fichiers d'origine restent intacts.</p>
+  <p>Maintenant, la question. Je choisis Julien, commercial, et je demande le dernier devis Dupont. Avant : 9 900 euros, une version périmée. Après : 12 400 euros, un seul fichier ouvert, le bon. Et Julien a le droit de le lire. Ici, les droits sont simulés.</p>
+  <p>Et quand un nouveau fichier arrive, Brainfold le range. L'entreprise et les fichiers de la démo sont fictifs. » <i>(revenir aux slides)</i> « Qui va payer pour ça ? »</p>
+</div>
+<div class="notes" data-k="finale-n5-v5" contenteditable="true" spellcheck="false">
+  <p><i>(15 s)</i> « Une PME sur trois paie déjà une IA. Notre cible, ce sont les bureaux d'études de 20 à 249 salariés. Il y en a environ 2 300 en France. »</p>
+</div>
+<div class="notes" data-k="finale-n6-v4" contenteditable="true" spellcheck="false">
+  <p><i>(25 s)</i> « Les autres outils cherchent dans les fichiers tels qu'ils sont. Copilot et Glean fouillent le désordre, et Glean vise les grands groupes.</p>
+  <p>Nous, on range avant. Une version de référence par document, les doublons et les anciennes versions écartés, et les originaux restent intacts. »</p>
+</div>
+<div class="notes" data-k="finale-n7-v5" contenteditable="true" spellcheck="false">
+  <p><i>(35 s)</i> « Comment on gagne de l'argent. D'abord un audit à 1 500 euros, testé sur 500 de leurs fichiers, avant et après. Ensuite la mise en place à 12 000 euros, quelques jours sur place. Puis un abonnement à 1 200 euros par mois, à prix fixe, qui range chaque nouveau fichier. Au total, environ 28 000 euros par client, la première année.</p>
+  <p>On cherche des prestataires informatiques pour le vendre avec nous. On n'a pas encore de client. Ces prix sont nos hypothèses. »</p>
+</div>
+<div class="notes" data-k="finale-n8-v4" contenteditable="true" spellcheck="false">
+  <p><i>(20 s)</i> « On est trois. Valentin et Nathan sont en BUT informatique à Lens : ils ont développé l'outil que vous venez de voir. Moi, je suis en commerce à Roubaix, je porte le business. Company Brain, c'est de la donnée d'entreprise : ils la construisent, je la vends. »</p>
+</div>
+<div class="notes" data-k="finale-n9-v6" contenteditable="true" spellcheck="false">
+  <p><i>(25 s)</i> « En 32 heures, on a déjà fait ça : un outil qui tourne, un prix, une cible. Il reste à brancher une vraie IA. Notre demande, c'est trois mises en relation avec des bureaux d'études. Si vous en connaissez un, venez nous voir juste après.</p>
+  <p><em>Avec Brainfold, vos agents IA arrêtent de deviner.</em> Merci. »</p>
+</div>
+<div class="notes" data-k="finale-n10-v4" contenteditable="true" spellcheck="false">
+  <p><i>(5 min de questions, réponses courtes)</i></p>
+  <p><em>Combien de bureaux d'études vous ont parlé ?</em> [nombre exact à remplir par Sofian, même zéro]. L'audit à 1 500 euros est notre test : si personne ne le paie, on arrête.</p>
+  <p><em>Microsoft pourrait le faire ?</em> En partie, oui. Microsoft fournit les outils. Dans une PME de cinquante personnes, personne n'a le temps de les régler. Notre pari, c'est le rangement livré, fait pour vous.</p>
+  <p><em>Qui fait les jours sur place ?</em> [à remplir par Sofian : qui, quand]</p>
+  <p><em>Et nos données ?</em> La démo tourne dans le navigateur, sur des fichiers fictifs, sans vrai drive branché. L'installation chez le client reste à faire. Les originaux ne sont jamais modifiés.</p>
+  <p><em>Pourquoi 1 200 euros par mois ?</em> On ne sait pas encore ce que ça vous fait gagner. L'audit le mesure sur 500 fichiers, et on recalera le prix dessus.</p>
+  <p><em>Comment vous choisissez la bonne version ?</em> La règle : la plus récente, écrite par le responsable du dossier. Si on ne peut pas trancher, un humain choisit. Dans la démo, ce choix est déjà fait dans les données.</p>
+  <p><em>Les réponses viennent d'une IA ?</em> Non. Elles sont préparées pour montrer l'avant et l'après. Nous, on livre la base rangée, que n'importe quel agent peut lire.</p>
+  <p><em>Deux fichiers fusionnés avec des droits différents ?</em> On appliquera les droits les plus stricts. C'est encore à construire.</p>
+</div>
+
+<script>
+/* Adresse publique de la démo : quand elle est connue, l'écrire ici. Le bouton de la slide 4 et la touche D l'ouvrent. */
+const DEMO_URL='http://localhost:3918/?neuf';
+const S=[...document.querySelectorAll('.ecran')],N=[...document.querySelectorAll('.notes')],M=document.querySelector('.memo'),U=[...M.querySelectorAll('ul')];
+
+N.forEach(n=>{const v=localStorage.getItem(n.dataset.k);if(v)n.innerHTML=v;n.addEventListener('input',()=>localStorage.setItem(n.dataset.k,n.innerHTML))});
+const lien=document.getElementById('lien-demo');if(DEMO_URL){lien.href=DEMO_URL;lien.hidden=false}
+/* Minutage des phases, en secondes depuis l'affichage de la slide (calé sur les notes). */
+const T={c:[0,.25],e1:[0,20,25,32,40],e2:[0,2,5,11,14,18],d:[0,.25],m:[0,.25,5],p:[0,.25],b:[0,.25,8,13,25],q:[0,.25],f:[0,.25,6],x:[0,.25]};
+let i=0,p=0,fils=[];
+const tps=()=>T[S[i].id];
+const e1=document.getElementById('e1'),e2=document.getElementById('e2');
+const st=[...e1.querySelectorAll('.stat')],cas=e1.querySelector('.cas'),corps=e1.querySelector('.corps');
+const et=[...e2.querySelectorAll('[data-et]')],z2=document.getElementById('z2');
+function cale(){const q=z2.parentElement;z2.style.transform='';z2.style.transform=`scale(${Math.min(q.clientWidth/z2.offsetWidth,q.clientHeight/z2.offsetHeight)})`}
+let R=null;
+function mesure(){document.body.classList.add('mes');[...st,cas].forEach(x=>x.style.transform='none');
+  const g=x=>{const b=x.getBoundingClientRect();return{x:b.left+b.width/2,y:b.top+b.height/2,w:b.width,h:b.height}};
+  R={c:corps.getBoundingClientRect(),s:st.map(g),k:g(cas)};pose();void document.body.offsetWidth;document.body.classList.remove('mes')}
+function vers(el,r,cx,cy,k){el.style.transform=`translate(${cx-r.x}px,${cy-r.y}px) scale(${k})`}
+function pose(){if(!R)return;const c=R.c,fixe=document.body.classList.contains('fixe');
+  if(fixe||p>=4){[...st,cas].forEach(x=>x.style.transform='none');return}
+  if(p<=2){const k=Math.min(1.3,c.width*.44/Math.max(R.s[0].w,R.s[1].w)),y0=c.top+c.height*.46-R.s[0].h*k/2;vers(st[0],R.s[0],c.left+c.width*.25,y0+R.s[0].h*k/2,k);vers(st[1],R.s[1],c.left+c.width*.76,y0+R.s[1].h*k/2,k);cas.style.transform='scale(.9)'}
+  else{const k=.8;st.forEach((x,j)=>vers(x,R.s[j],R.s[j].x-R.s[j].w*(1-k)/2,R.s[j].y,k));vers(cas,R.k,c.left+c.width*.64,c.top+c.height*.5,1.16)}}
+function phase(k){p=k;const s=S[i];
+  if(s===e1){e1.dataset.p=p;pose()}
+  else if(s===e2)et.forEach(x=>x.classList.toggle('vu',p>=+x.dataset.et))
+  else s.querySelectorAll('[data-ph]').forEach(x=>x.classList.toggle('vu',+x.dataset.ph<=p))}
+function programme(){fils.forEach(clearTimeout);fils=[];const t=tps();for(let j=p+1;j<t.length;j++)fils.push(setTimeout(()=>phase(j),(t[j]-t[p])*1000))}
+function va(k,fin){fils.forEach(clearTimeout);fils=[];i=Math.max(0,Math.min(S.length-1,k));
+  document.body.classList.add('rz');
+  S.forEach((s,j)=>s.classList.toggle('on',j===i));N.forEach((n,j)=>n.classList.toggle('on',j===i));U.forEach((n,j)=>n.classList.toggle('on',j===i));
+  if(S[i]===e1)mesure();else if(S[i]===e2)cale();
+  phase(fin?tps().length-1:0);void document.body.offsetWidth;document.body.classList.remove('rz');if(!fin)programme()}
+function avance(){const d=tps().length-1;if(p<d){phase(p+1);programme();return}if(i<S.length-1)va(i+1)}
+function recule(){if(p>0&&p<tps().length-1)va(i);else if(i>0)va(i-1,true);else va(0)}
+addEventListener('resize',()=>{if(S[i]===e1)mesure();else if(S[i]===e2)cale()});
+addEventListener('keydown',e=>{
+  if(document.activeElement.classList.contains('notes')){if(e.key==='Escape')document.activeElement.blur();return}
+  if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();avance()}
+  else if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();recule()}
+  else if(e.key==='n'||e.key==='N')document.body.classList.toggle('n');
+  else if(e.key==='!'||e.key==='i'||e.key==='I')M.classList.toggle('o');
+  else if(e.key==='r'||e.key==='R')va(i);
+  else if(e.key==='a'||e.key==='A'){document.body.classList.toggle('fixe');if(S[i]===e1)pose()}
+  else if(e.key==='f'||e.key==='F')document.documentElement.requestFullscreen?.();
+  else if((e.key==='d'||e.key==='D')&&DEMO_URL)window.open(DEMO_URL,'_blank','noopener');
+});
+(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>va(i));
+</script>
+</body>
+</html>
