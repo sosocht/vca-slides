@@ -201,6 +201,33 @@
   .memo ul{display:none;list-style:none;position:absolute;top:34px;right:0;background:#0B0D12;color:#fff;border-radius:14px;padding:12px 16px;white-space:nowrap;font-size:16px;line-height:1.7;font-weight:500}
   .memo.o ul.on{display:block}
   .memo li::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#8FA8EB;margin-right:10px;vertical-align:middle}
+
+  /* battles 2 et 3 */
+  .bl2{flex:1;display:grid;gap:calc(4 * var(--u));align-items:center;margin-top:calc(2 * var(--u))}
+  .bl2.deux{grid-template-columns:1fr 1fr}
+  .carte{background:#fff;border:1px solid var(--filet);border-radius:calc(1.8 * var(--u));padding:calc(2.4 * var(--u));display:flex;flex-direction:column;gap:calc(1.2 * var(--u))}
+  .carte small{font-size:calc(1.4 * var(--u));font-weight:600;color:var(--gris)}
+  .carte .q{font-size:calc(2 * var(--u));font-weight:600}
+  .carte .rp{font-size:calc(2.6 * var(--u));font-weight:600;color:var(--bleu)}
+  .carte .rp.no{color:var(--rouge)}
+  .carte .fl{display:flex;align-items:center;gap:calc(.9 * var(--u));font-size:calc(1.6 * var(--u));font-weight:500;background:#F5F5F6;border-radius:calc(.9 * var(--u));padding:calc(.8 * var(--u)) calc(1.1 * var(--u))}
+  .carte .fl img{height:calc(2.2 * var(--u));width:calc(2.2 * var(--u));object-fit:contain}
+  .carte .fl.ok{background:rgba(23,145,90,.12)}
+  .gros{font-size:calc(6.4 * var(--u));font-weight:600;line-height:1;letter-spacing:-.035em;color:var(--bleu);white-space:nowrap}
+  .gros small{font-size:.5em;margin-left:.3em;letter-spacing:-.02em;color:var(--bleu)}
+  .gl{font-size:calc(2 * var(--u));line-height:1.3;margin-top:calc(1.2 * var(--u));max-width:calc(34 * var(--u))}
+  .mat{display:grid;grid-template-columns:auto repeat(3,1fr);gap:calc(.8 * var(--u));font-size:calc(1.7 * var(--u));align-items:center}
+  .mat span{padding:calc(1 * var(--u)) calc(1.4 * var(--u));border-radius:calc(.9 * var(--u))}
+  .mat .h{font-weight:600;color:var(--gris);font-size:calc(1.4 * var(--u))}
+  .mat .o{background:rgba(23,145,90,.14);color:#117245;font-weight:600;text-align:center}
+  .mat .n{background:#F5F5F6;color:var(--gris);text-align:center}
+  .pil3{display:flex;gap:calc(1.4 * var(--u));margin-top:calc(2.4 * var(--u))}
+  .pil3 span{border:2px solid var(--vert);color:#117245;font-weight:600;font-size:calc(1.9 * var(--u));border-radius:999px;padding:calc(.9 * var(--u)) calc(2 * var(--u))}
+  .lgs{display:flex;gap:calc(1.4 * var(--u));align-items:center}
+  .lgs img{height:calc(3.4 * var(--u))}
+  .vs{display:flex;flex-direction:column;gap:calc(1.1 * var(--u));font-size:calc(1.9 * var(--u));font-weight:500}
+  .vs i{font-style:normal;color:var(--vert);font-weight:700;margin-right:.5em}
+  .vs.x i{color:var(--rouge)}
 </style>
 </head>
 <body>
@@ -221,59 +248,26 @@
   <div class="sig" data-ph="1"><b>Out of Context</b><div class="eq"><span class="pers"><img src="assets/equipe/valentin.jpg" alt="">Valentin Carlu</span><span class="pers"><img src="assets/equipe/nathan.jpg" alt="">Nathan Fraysse</span><span class="pers"><img src="assets/equipe/sofian-profil.jpg" alt="">Sofian Chtioui</span></div></div>
   <span class="num blanc">06/12/2026</span>
 </div></div>
-<div class="ecran" id="e1"><div>
+<div class="ecran" id="m1"><div>
       <span class="marque"><img class="mq-vca" src="assets/vca2-logo.png" alt="Vibe Coding Arena II"><i class="mq-sep"></i><svg viewBox="0 0 64 64"><path d="M32 8L56 20L32 32L8 20Z" fill="#002FA7"/><path d="M10 32L32 43L54 32M10 43L32 54L54 43" fill="none" stroke="#3D63C9" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>Brainfold</span>
-      <h2>Les agents IA travaillent<br>sur une mauvaise base.</h2>
-      <div class="corps"><i class="sep"></i>
-        <div class="stats">
-          <div class="stat"><b><i>≈</i>80&#160;%</b><p>des données d'une entreprise sont des documents et des fichiers.</p>
-            <div class="lg"><img src="assets/types/pdf.svg" alt="PDF"><img src="assets/types/word.svg" alt="Word"><img src="assets/types/excel.svg" alt="Excel"><img src="assets/types/powerpoint.svg" alt="PowerPoint"><img src="assets/types/outlook.svg" alt="Outlook"><img src="assets/types/gmail.svg" alt="Gmail"></div></div>
-          <div class="stat"><b><i>+</i>6<small>sur 10</small></b><p>entreprises ne sont pas sûres de bien gérer leurs documents pour l'IA.</p></div>
-        </div>
-        <div class="cas">
-          <small>Ce que trouve un agent IA</small>
-      <span class="th"><span>Nom</span><span>Modifié par</span></span>
-          <div class="f"><span class="nm"><img src="assets/types/pdf.svg" alt="">facture-loyer.pdf</span><span class="au"><img src="assets/avatars/galerie-03-96.jpg" alt="">Marc</span></div>
-          <div class="f"><span class="nm"><img src="assets/types/pdf.svg" alt="">facture-loyer (1).pdf</span><span class="au"><img src="assets/avatars/galerie-07-96.jpg" alt="">Sophie</span></div>
-          <div class="f"><span class="nm"><img src="assets/types/pdf.svg" alt="">facture-loyer (2).pdf</span><span class="au"><img src="assets/avatars/galerie-12-96.jpg" alt="">Karim</span></div>
-          <div class="f"><span class="nm"><img src="assets/types/word.svg" alt="">Facture loyer FINAL corrigée.docx</span><span class="au"><img src="assets/avatars/galerie-18-96.jpg" alt="">Léa</span></div>
-          <p class="pq"><b>Laquelle est la bonne&#160;?</b></p>
-        </div>
+      <h2>Même question,<br>un seul fichier à lire.</h2>
+      <div class="bl2 deux">
+        <div class="carte" data-ph="1"><small>Avant</small><span class="q">Le dernier devis Dupont ?</span>
+          <span class="fl"><img src="assets/types/pdf.svg" alt="">devis-dupont.pdf</span><span class="fl"><img src="assets/types/pdf.svg" alt="">devis-dupont (1).pdf</span><span class="fl"><img src="assets/types/word.svg" alt="">Devis Dupont (2).docx</span><span class="fl"><img src="assets/types/word.svg" alt="">Devis Dupont FINAL v3.docx</span>
+          <span class="rp no" data-ph="2">4 fichiers, une réponse incertaine</span></div>
+        <div class="carte" data-ph="3"><small>Après Brainfold</small><span class="q">Le dernier devis Dupont ?</span>
+          <span class="fl ok"><img src="assets/types/word.svg" alt="">2026-03-devis-dupont.md</span>
+          <span class="rp">12 400 €, envoyé le 14 mars.</span><span class="gl" style="margin:0">1 fichier ouvert au lieu de 4</span></div>
       </div>
-      <p class="src">Source : Gartner (2026)</p><span class="num">2 / 4</span>
+      <span class="num">2 / 4</span>
     </div></div>
-<div class="ecran" id="e2"><div>
+<div class="ecran" id="m2"><div>
       <span class="marque"><img class="mq-vca" src="assets/vca2-logo.png" alt="Vibe Coding Arena II"><i class="mq-sep"></i><svg viewBox="0 0 64 64"><path d="M32 8L56 20L32 32L8 20Z" fill="#002FA7"/><path d="M10 32L32 43L54 32M10 43L32 54L54 43" fill="none" stroke="#3D63C9" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>Brainfold</span>
-      <h2>Brainfold range les documents d'une PME pour que ses agents IA travaillent sur une bonne base.</h2>
-      <div class="flux"><div class="sc" id="z2"><div class="col g1">
-<div class="row g1 top">
- <div class="col g1 et"><span class="ti"><i>1.</i> Récupérer</span><div class="box col g1">
-  <div class="li"><span class="ic"><img src="assets/gdrive.svg"><img src="assets/onedrive.svg"><img src="assets/sharepoint.svg"><img src="assets/dropbox.svg"></span><b>Cloud</b></div>
-  <div class="li"><span class="ic"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="2"></rect><rect x="3" y="13" width="18" height="7" rx="2"></rect><path d="M7 7.5h.01M7 16.5h.01"></path></svg></span><b>Serveur interne</b></div>
-  <div class="li"><span class="ic"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="11" rx="2"></rect><path d="M2 19h20"></path></svg></span><b>Ordinateurs</b></div>
-  <div class="li"><span class="ic"><img src="assets/types/excel.svg"></span><b>Tableau des postes</b></div>
-  <div class="li"><span class="ic"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"></circle><path d="M5 20a7 7 0 0 1 14 0"></path></svg></span><b>Visite sur place</b></div></div></div>
- <div style="padding-top:calc(9 * var(--u))" class="fle"><span class="fl">→</span></div>
- <div class="col g1 et"><span class="ti"><i>2.</i> Structurer</span><div class="box col g0">
-  <div class="dz" style="padding-left:calc(0 * var(--u))"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="currentColor" stroke="none"></path></svg>commercial<span class="oe"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6z"></path><circle cx="12" cy="12" r="2.5"></circle></svg>Équipe commerciale</span></div><div class="dz" style="padding-left:calc(1.5 * var(--u))"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="currentColor" stroke="none"></path></svg>clients</div><div class="dz" style="padding-left:calc(3 * var(--u))"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="currentColor" stroke="none"></path></svg>dupont-sa</div><div class="dz" style="padding-left:calc(4.5 * var(--u))"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="currentColor" stroke="none"></path></svg>contrats</div><span class="fi p" style="margin-left:calc(6 * var(--u))">Contrat Dupont signé.pdf</span>
-  <div class="dz" style="padding-left:calc(4.5 * var(--u))"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="currentColor" stroke="none"></path></svg>devis</div><span class="fi " style="margin-left:calc(6 * var(--u))">Devis Dupont FINAL v3.docx</span><span class="fi " style="margin-left:calc(6 * var(--u))">Devis Dupont (2).docx</span><span class="fi p" style="margin-left:calc(6 * var(--u))">devis-dupont-ok.pdf</span>
-  <div class="dz" style="padding-left:calc(4.5 * var(--u))"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="currentColor" stroke="none"></path></svg>historique</div><span class="fi x" style="margin-left:calc(6 * var(--u))">Suivi Dupont.xlsx</span><div class="dz" style="padding-left:calc(1.5 * var(--u))"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="currentColor" stroke="none"></path></svg>audits</div><span class="fi o" style="margin-left:calc(3 * var(--u))">Audit Dupont 2026.pptx</span></div></div>
- <div style="padding-top:calc(9 * var(--u))" class="fle"><span class="fl">→</span></div>
- <div class="col g1 et"><span class="ti"><i>3.</i> Convertir</span><div class="box col g0">
-  <div class="dz" style="padding-left:calc(0 * var(--u))"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="currentColor" stroke="none"></path></svg>commercial<span class="oe"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6z"></path><circle cx="12" cy="12" r="2.5"></circle></svg>Équipe commerciale</span></div><span class="fi md" style="margin-left:calc(1.5 * var(--u))">_index.md</span><div class="dz" style="padding-left:calc(1.5 * var(--u))"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="currentColor" stroke="none"></path></svg>clients</div><div class="dz" style="padding-left:calc(3 * var(--u))"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="currentColor" stroke="none"></path></svg>dupont-sa</div><div class="dz" style="padding-left:calc(4.5 * var(--u))"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="currentColor" stroke="none"></path></svg>contrats</div><span class="fi md ok" style="margin-left:calc(6 * var(--u))">2026-01-contrat-dupont.md</span>
-  <div class="dz" style="padding-left:calc(4.5 * var(--u))"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="currentColor" stroke="none"></path></svg>devis</div><span class="fi md ok" style="margin-left:calc(6 * var(--u))">2026-03-devis-dupont.md</span>
-  <div class="dz" style="padding-left:calc(4.5 * var(--u))"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="currentColor" stroke="none"></path></svg>historique</div><span class="fi md ok" style="margin-left:calc(6 * var(--u))">2026-suivi-dupont.csv</span><div class="dz" style="padding-left:calc(1.5 * var(--u))"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="currentColor" stroke="none"></path></svg>audits</div><span class="fi md ok" style="margin-left:calc(3 * var(--u))">2026-02-audit-dupont.md</span></div>
-  <span class="pill gr"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>originaux jamais modifiés</span></div>
- <div style="padding-top:calc(9 * var(--u))" class="fle"><span class="fl">→</span></div>
- <div class="col g1 et"><span class="ti"><i>4.</i> Utiliser</span><div class="box col g1">
-  <div class="row g1"><b>Vos agents IA</b><span class="lg"><img src="assets/copilot.svg"><img src="assets/chatgpt.svg"><img src="assets/claude.svg"><img src="assets/mistral.svg"></span></div>
-  <span class="bul">Le dernier devis Dupont ?</span>
-  <span class="fi md ok" style="align-self:center">2026-03-devis-dupont.md</span>
-  <span class="rep">12 400 €, envoyé le 14 mars.</span>
-  <div class="row g0 fin"><span class="pill vert">Fiable</span><span class="pill vert">Plus rapide</span><span class="pill vert">Moins chère</span></div></div></div>
-</div>
-<div class="bo fin"><svg class="bo-svg" aria-hidden="true"><path class="bo-l"/><path class="bo-p"/></svg><div class="row g1"><span class="pill"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-14 5.3M4 12a8 8 0 0 1 14-5.3"></path><path d="M18 3v4h-4M6 21v-4h4"></path></svg>En continu</span><span class="s">un nouveau fichier ou un nouveau poste relance le tour</span></div></div>
-</div></div></div>
+      <h2>Chacun voit ce qui le concerne,<br>un seul fichier fait foi.</h2>
+      <div class="bl2"><div>
+        <div class="carte" data-ph="1"><div class="mat"><span></span><span class="h">Clients</span><span class="h">Contrats</span><span class="h">Paie</span><span class="h">Équipe commerciale</span><span class="o">Accès</span><span class="n">Fermé</span><span class="n">Fermé</span><span class="h">Direction</span><span class="o">Accès</span><span class="o">Accès</span><span class="n">Fermé</span><span class="h">Comptabilité</span><span class="n">Fermé</span><span class="o">Accès</span><span class="o">Accès</span></div></div>
+        <div class="pil3" data-ph="2"><span>Version de référence choisie par un responsable</span><span>Originaux intacts</span><span>Nouveau fichier rangé tout seul</span></div>
+      </div></div>
       <span class="num">3 / 4</span>
     </div></div>
 <div class="ecran" id="x"><div>
@@ -283,58 +277,34 @@
     </div></div>
 <div class="memo">
   <ul class="on"><li>Se présenter : Out of Context</li><li>Le nom : Brainfold</li><li>La promesse en une phrase</li></ul>
-  <ul><li>Question au public</li><li>Contexte : les agents IA</li><li>Deux chiffres</li><li>Un cas concret</li><li>Le problème en une phrase</li></ul>
-  <ul><li>Brainfold en une phrase</li><li>La cible : une PME</li><li>Les 4 étapes</li><li>Les 3 bénéfices</li><li>« On vous montre »</li></ul>
+  <ul><li>Même question</li><li>4 fichiers contre 1</li><li>12 400 €, 14 mars</li></ul>
+  <ul><li>Qui voit quoi</li><li>Version de référence</li><li>Originaux intacts</li><li>« On vous montre »</li></ul>
   <ul><li>Merci</li><li>Une question ?</li></ul>
 </div>
 <div class="notes on" data-k="battle-n0-v1" contenteditable="true" spellcheck="false">
       <p><em>« Bonjour, nous sommes Out of Context : Valentin, Nathan et moi, Sofian. Voici Brainfold.</em></p>
       <p>On a une minute pour vous montrer pourquoi les agents IA se trompent, et comment on règle ça. »</p>
     </div>
-<div class="notes" data-k="battle-n1-v3" contenteditable="true" spellcheck="false">
-      <p><em>« Qui ici a déjà posé une question toute simple à une IA, attendu cinq minutes, et reçu une réponse fausse ? »</em></p>
-      <p>« Le problème, ce n'est pas l'IA. Aujourd'hui, une IA, c'est un agent : on ne lui donne plus un fichier à la main, elle va chercher toute seule dans les documents de l'entreprise. Et ces documents, c'est environ 80 % des données d'une entreprise : selon les études, entre 70 et 90 %.</p>
-      <p>Sauf qu'ils sont mal structurés. 63 % des organisations n'ont pas, ou ne savent pas si elles ont, les bonnes pratiques de gestion des données pour l'IA. Regardez : quatre fichiers pour une seule facture. L'agent ne sait pas lequel est le bon. Alors il cherche longtemps, il consomme beaucoup, et il se trompe. »</p>
+<div class="notes" data-k="battle2-n1" contenteditable="true" spellcheck="false">
+      <p>« Même question qu'à la première battle : le dernier devis Dupont. <em>(clic)</em> Avant, l'agent ouvre quatre fichiers et hésite. <em>(clic)</em> Après Brainfold, il ouvre un seul fichier, et répond : 12 400 €, envoyé le 14 mars. »</p>
     </div>
-<div class="notes" data-k="battle-n2-v2" contenteditable="true" spellcheck="false">
-      <p>« Nous, c'est <em>Brainfold</em>. On range les documents d'une PME pour que ses agents IA travaillent sur une bonne base. En quatre étapes.</p>
-      <p>On récupère les documents là où ils sont, dans le drive ou sur les ordinateurs, et chaque salarié décrit son poste. On construit la structure : des dossiers, des sous-dossiers, et qui a le droit de voir quoi. On convertit chaque document : une seule version, avec un nom clair et sa date. Et l'IA de l'entreprise travaille là-dessus.</p>
-      <p>Résultat : elle est fiable, parce qu'elle lit la bonne version. Plus rapide, parce qu'un index lui dit quel fichier ouvrir. Et moins chère, parce qu'elle lit un fichier au lieu de tout le dossier. <em>On vous montre.</em> » <i>(la démo démarre, 2 minutes)</i></p></div>
+<div class="notes" data-k="battle2-n2" contenteditable="true" spellcheck="false">
+      <p>« Et chacun ne voit que ce qui le concerne : la commerciale n'a pas la paie, la comptabilité n'a pas les contrats clients. <em>(clic)</em> Un responsable choisit la version de référence, nos originaux ne sont jamais touchés, et un nouveau fichier est rangé tout seul. On vous montre. »</p>
+    </div>
 <div class="notes" data-k="battle-n3-v1" contenteditable="true" spellcheck="false">
       <p>« Merci au jury. Avec Brainfold, vos agents IA arrêtent de deviner. »</p>
     </div>
 <script>
 const S=[...document.querySelectorAll('.ecran')],N=[...document.querySelectorAll('.notes')],M=document.querySelector('.memo'),U=[...M.querySelectorAll('ul')];
-
 N.forEach(n=>{const v=localStorage.getItem(n.dataset.k);if(v)n.innerHTML=v;n.addEventListener('input',()=>localStorage.setItem(n.dataset.k,n.innerHTML))});
-/* Minutage des phases, en secondes depuis le lancement de la slide (calé sur les notes). */
-const T=[[0,.25],[0,10,18,27,38],[0,5,10,16,22,28],[0,.25]];
-let i=0,p=0,parti=false,fils=[];
-const c0=document.getElementById('c'),e1=document.getElementById('e1'),e2=document.getElementById('e2');
-const st=[...e1.querySelectorAll('.stat')],cas=e1.querySelector('.cas'),corps=e1.querySelector('.corps');
-const et=[...e2.querySelectorAll('.et')],ga=[...e2.querySelectorAll('.fin')],z2=document.getElementById('z2');
-function cale(){const q=z2.parentElement;z2.style.transform='';z2.style.transform=`scale(${Math.min(q.clientWidth/z2.offsetWidth,q.clientHeight/z2.offsetHeight)})`;boucle()}
-function boucle(){const bo=z2.querySelector('.bo'),bx=[...z2.querySelectorAll('.et .box')];if(!bo||bx.length<2)return;z2.classList.add('mesure');const k=bo.getBoundingClientRect().width/bo.offsetWidth||1,R=bo.getBoundingClientRect(),loc=e=>{const q=e.getBoundingClientRect();return{x:(q.left-R.left)/k,y:(q.top-R.top)/k,w:q.width/k,h:q.height/k}},A=loc(bx[0]),D=loc(bx[bx.length-1]);z2.classList.remove('mesure');const u=parseFloat(getComputedStyle(z2).fontSize)/1.3,x1=A.x+A.w/2,x4=D.x+D.w/2,y1=A.y+A.h,y4=D.y+D.h,yb=bo.offsetHeight,r=2.6*u,g=.5*u,h=1.1*u,w=.8*u;const l=bo.querySelector('.bo-l');l.setAttribute('d',`M${x4} ${y4+g}V${yb-r}Q${x4} ${yb} ${x4-r} ${yb}H${x1+r}Q${x1} ${yb} ${x1} ${yb-r}V${y1+g+h}`);l.style.strokeWidth=.32*u;l.style.strokeDasharray=`${1.1*u} ${.7*u}`;bo.querySelector('.bo-p').setAttribute('d',`M${x1} ${y1+g}L${x1+w} ${y1+g+h}H${x1-w}Z`);const lb=bo.querySelector(':scope>div');lb.style.left=(x1+x4)/2+'px';lb.style.transform='translate(-50%,50%)'}
-let R=null;
-function mesure(){document.body.classList.add('mes');[...st,cas].forEach(x=>x.style.transform='none');
-  const g=x=>{const b=x.getBoundingClientRect();return{x:b.left+b.width/2,y:b.top+b.height/2,w:b.width,h:b.height}};
-  R={c:corps.getBoundingClientRect(),s:st.map(g),k:g(cas)};pose();void document.body.offsetWidth;document.body.classList.remove('mes')}
-function vers(el,r,cx,cy,k){el.style.transform=`translate(${cx-r.x}px,${cy-r.y}px) scale(${k})`}
-function pose(){if(!R)return;const c=R.c,fixe=document.body.classList.contains('fixe');
-  if(fixe||p>=4){[...st,cas].forEach(x=>x.style.transform='none');return}
-  if(p<=2){const k=Math.min(1.3,c.width*.44/Math.max(R.s[0].w,R.s[1].w)),y0=c.top+c.height*.46-R.s[0].h*k/2;vers(st[0],R.s[0],c.left+c.width*.25,y0+R.s[0].h*k/2,k);vers(st[1],R.s[1],c.left+c.width*.76,y0+R.s[1].h*k/2,k);cas.style.transform='scale(.9)'}
-  else{const k=.8;st.forEach((x,j)=>vers(x,R.s[j],R.s[j].x-R.s[j].w*(1-k)/2,R.s[j].y,k));vers(cas,R.k,c.left+c.width*.64,c.top+c.height*.5,1.16)}}
-function phase(k){p=k;if(i===0)c0.querySelectorAll('[data-ph]').forEach(x=>x.classList.toggle('vu',+x.dataset.ph<=p));else if(i===1){e1.dataset.p=p;pose()}else if(i===2){et.forEach((x,j)=>x.classList.toggle('vu',p>=j+1));ga.forEach(x=>x.classList.toggle('vu',p>=5))}else S[i].querySelectorAll('[data-ph]').forEach(x=>x.classList.toggle('vu',+x.dataset.ph<=p))}
-function programme(){fils.forEach(clearTimeout);fils=[];const t=T[i];for(let j=p+1;j<t.length;j++)fils.push(setTimeout(()=>phase(j),(t[j]-t[p])*1000))}
-function va(k,fin){fils.forEach(clearTimeout);fils=[];i=Math.max(0,Math.min(S.length-1,k));
+let i=0,p=0;
+const maxP=s=>Math.max(1,...[...s.querySelectorAll('[data-ph]')].map(x=>+x.dataset.ph));
+function phase(k){p=k;S[i].querySelectorAll('[data-ph]').forEach(x=>x.classList.toggle('vu',+x.dataset.ph<=p))}
+function va(k,fin){i=Math.max(0,Math.min(S.length-1,k));document.body.classList.add('rz');
   S.forEach((s,j)=>s.classList.toggle('on',j===i));N.forEach((n,j)=>n.classList.toggle('on',j===i));U.forEach((n,j)=>n.classList.toggle('on',j===i));
-  document.body.classList.add('rz');if(i===1)mesure();else if(i===2)cale();phase(fin?T[i].length-1:0);void document.body.offsetWidth;document.body.classList.remove('rz');parti=!fin;if(parti)programme()}
-function avance(){const d=T[i].length-1;
-  if(!parti&&p===0){parti=true;programme();return}
-  if(p<d){phase(p+1);programme();return}
-  if(i<S.length-1)va(i+1)}
+  phase(fin?maxP(S[i]):0);void document.body.offsetWidth;document.body.classList.remove('rz')}
+function avance(){if(p<maxP(S[i])){phase(p+1);return}if(i<S.length-1)va(i+1)}
 function recule(){if(p>0)va(i);else if(i>0)va(i-1,true)}
-addEventListener('resize',()=>{if(i===1)mesure();else if(i===2)cale()});
 addEventListener('keydown',e=>{
   if(document.activeElement.classList.contains('notes')){if(e.key==='Escape')document.activeElement.blur();return}
   if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();avance()}
@@ -342,9 +312,9 @@ addEventListener('keydown',e=>{
   else if(e.key==='n'||e.key==='N')document.body.classList.toggle('n');
   else if(e.key==='!'||e.key==='i'||e.key==='I')M.classList.toggle('o');
   else if(e.key==='r'||e.key==='R')va(i);
-  else if(e.key==='a'||e.key==='A'){document.body.classList.toggle('fixe');pose()}
   else if(e.key==='f'||e.key==='F')document.documentElement.requestFullscreen?.();
 });
+addEventListener('click',e=>{if(!e.target.closest('.notes'))avance()});
 (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>va(0));
 addEventListener('load',()=>va(0));
 </script>
