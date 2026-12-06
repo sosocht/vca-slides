@@ -30,7 +30,8 @@
 
   /* écran 1 */
   #e1 .corps{flex:1;display:grid;grid-template-columns:1fr .92fr;gap:calc(7 * var(--u));align-items:center;margin-top:calc(2 * var(--u))}
-  #e1 h2{margin-top:calc(2 * var(--u))}
+  .ecran h2{margin-top:calc(2 * var(--u))}
+  #x .merci h2{margin-top:0}
   #e1 .stats{display:flex;flex-direction:column;gap:calc(4.2 * var(--u))}
   #e1 .stat b{display:block;font-size:calc(6.4 * var(--u));font-weight:600;line-height:1;letter-spacing:-.035em;color:var(--bleu);white-space:nowrap}
   #e1 .stat p{font-size:calc(2 * var(--u));margin-top:calc(1.2 * var(--u));line-height:1.3;max-width:calc(34 * var(--u))}
@@ -351,5 +352,5 @@ addEventListener('keydown',e=>{
 (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>va(0));
 addEventListener('load',()=>va(0));
 </script>
-<style>.acc{position:fixed;z-index:50;left:1.2vw;bottom:1vw;opacity:0;transition:opacity .2s;font:500 13px sans-serif;color:#8A909C;background:none;text-decoration:none;padding:calc(.5 * var(--u)) calc(1.2 * var(--u));border-radius:99px}.acc:hover{opacity:1;background:rgba(128,128,128,.18)}body:hover .acc{opacity:.35}</style><a class="acc" href="index.html">Accueil</a><script>try{if(performance.getEntriesByType("navigation")[0].type==="reload")location.replace("index.html")}catch(e){}addEventListener("keydown",function(e){if((e.key==="h"||e.key==="H")&&!e.target.isContentEditable&&!e.metaKey&&!e.ctrlKey)location.href="index.html"})</script></body>
+<style>.acc{position:fixed;z-index:50;left:1.2vw;bottom:1vw;opacity:0;transition:opacity .2s;font:500 13px sans-serif;color:#8A909C;background:none;text-decoration:none;padding:calc(.5 * var(--u)) calc(1.2 * var(--u));border-radius:99px}.acc:hover{opacity:1;background:rgba(128,128,128,.18)}body:hover .acc{opacity:.35}</style><a class="acc" href="index.html">Accueil</a><script>addEventListener("load",function(){setTimeout(function(){try{phase(9)}catch(e){}},400)});try{if(performance.getEntriesByType("navigation")[0].type==="reload")location.replace("index.html")}catch(e){}addEventListener("keydown",function(e){if((e.key==="h"||e.key==="H")&&!e.target.isContentEditable&&!e.metaKey&&!e.ctrlKey)location.href="index.html"})</script></body>
 </html>
