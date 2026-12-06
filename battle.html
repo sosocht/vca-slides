@@ -21,7 +21,7 @@
 
   .marque{display:flex;align-items:center;gap:calc(.9 * var(--u))}
   .marque svg{width:calc(2.9 * var(--u));height:calc(2.9 * var(--u))}
-  .marque .mq-vca{height:calc(4.2 * var(--u));width:auto;margin:calc(-.6 * var(--u)) 0}
+  .marque .mq-vca{height:calc(3.4 * var(--u));width:auto;margin:calc(-.2 * var(--u)) 0}
   .marque .mq-sep{width:1px;height:calc(3.2 * var(--u));background:currentColor;opacity:.25;margin:0 calc(.5 * var(--u))}
   .num{text-box:trim-both cap alphabetic;position:absolute;right:var(--m);bottom:var(--m);font-size:calc(1 * var(--u));font-weight:300;color:var(--gris)}
   .lg{display:flex;gap:calc(1 * var(--u));align-items:center}
@@ -179,9 +179,11 @@
   #c .sig{left:0;right:0;text-align:center;font-style:italic;font-size:calc(1.05 * var(--u));color:#fff}
   #c .sig b{font-style:italic}
   #c .sig{display:flex;flex-direction:column;align-items:center;gap:calc(.9 * var(--u));font-style:normal}
+  #c .sig .eqn{font-size:calc(1.9 * var(--u));font-style:normal;font-weight:400;letter-spacing:.01em}
+  #c .sig .eqn b{font-style:normal;font-weight:700}
   #c .sig .eq{display:flex;gap:calc(3.2 * var(--u))}
   #c .sig .pers{display:flex;align-items:center;gap:calc(.9 * var(--u));font-size:calc(1.3 * var(--u))}
-  #c .sig .pers img{width:calc(4 * var(--u));height:calc(4 * var(--u));border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,.85)}
+  #c .sig .pers img{width:calc(4 * var(--u));height:calc(4 * var(--u));border-radius:50%;object-fit:cover}
   #c .num.blanc{color:#fff;font-size:calc(1.05 * var(--u));font-weight:400}
   body:not(.fixe) #c .titre svg .l1:not(.vu){translate:0 calc(-3 * var(--u))}
   body:not(.fixe) #c .titre svg .l2:not(.vu){translate:0 calc(2 * var(--u))}
@@ -218,7 +220,7 @@
     </div>
     <p class="sous" data-ph="1">Vos documents rangés, vos agents IA répondent juste.</p>
   </div>
-  <div class="sig" data-ph="1"><b>Out of Context</b><div class="eq"><span class="pers"><img src="assets/equipe/valentin.jpg" alt="">Valentin Carlu</span><span class="pers"><img src="assets/equipe/nathan.jpg" alt="">Nathan Fraysse</span><span class="pers"><img src="assets/equipe/sofian-profil.jpg" alt="">Sofian Chtioui</span></div></div>
+  <div class="sig" data-ph="1"><span class="eqn">Équipe <b>Out of Context</b></span><div class="eq"><span class="pers"><img src="assets/equipe/valentin.jpg" alt="">Valentin Carlu</span><span class="pers"><img src="assets/equipe/nathan.jpg" alt="">Nathan Fraysse</span><span class="pers"><img src="assets/equipe/sofian-profil.jpg" alt="">Sofian Chtioui</span></div></div>
   <span class="num blanc">06/12/2026</span>
 </div></div>
 <div class="ecran" id="e1"><div>
