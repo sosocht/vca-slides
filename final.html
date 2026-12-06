@@ -614,7 +614,7 @@ const S=[...document.querySelectorAll('.ecran')],N=[...document.querySelectorAll
 N.forEach(n=>{const v=localStorage.getItem(n.dataset.k);if(v)n.innerHTML=v;n.addEventListener('input',()=>localStorage.setItem(n.dataset.k,n.innerHTML))});
 const lien=document.getElementById('lien-demo');if(DEMO_URL){lien.href=DEMO_URL;lien.hidden=false}
 /* Minutage des phases, en secondes depuis l'affichage de la slide (calé sur les notes). */
-const T={c:[0,.25],e1:[0,20,25,32,40],e2:[0,2,5,11,14,18],d:[0,.25],m:[0,.25,5],p:[0,.25],b:[0,.25,8,13,25],q:[0,.25],f:[0,.25,6],x:[0,.25]};
+const T={c:[0,.25],e1:[0,.4,25,32,40],e2:[0,.4,5,11,14,18],d:[0,.25],m:[0,.25,5],p:[0,.25],b:[0,.25,8,13,25],q:[0,.25],f:[0,.25,6],x:[0,.25]};
 let i=0,p=0,fils=[];
 const tps=()=>T[S[i].id];
 const e1=document.getElementById('e1'),e2=document.getElementById('e2');
@@ -656,5 +656,5 @@ addEventListener('keydown',e=>{
 });
 (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>va(i));
 </script>
-<style>.acc{position:fixed;z-index:50;left:1.2vw;bottom:1vw;opacity:0;transition:opacity .2s;font:500 13px sans-serif;color:#8A909C;background:none;text-decoration:none;padding:calc(.5 * var(--u)) calc(1.2 * var(--u));border-radius:99px}.acc:hover{opacity:1;background:rgba(128,128,128,.18)}body:hover .acc{opacity:.35}</style><a class="acc" href="index.html">Accueil</a><script>addEventListener("load",function(){setTimeout(function(){try{phase(9)}catch(e){}},400)});try{if(performance.getEntriesByType("navigation")[0].type==="reload")location.replace("index.html")}catch(e){}addEventListener("keydown",function(e){if((e.key==="h"||e.key==="H")&&!e.target.isContentEditable&&!e.metaKey&&!e.ctrlKey)location.href="index.html"})</script></body>
+<style>.acc{position:fixed;z-index:50;left:1.2vw;bottom:1vw;opacity:0;transition:opacity .2s;font:500 13px sans-serif;color:#8A909C;background:none;text-decoration:none;padding:calc(.5 * var(--u)) calc(1.2 * var(--u));border-radius:99px}.acc:hover{opacity:1;background:rgba(128,128,128,.18)}body:hover .acc{opacity:.35}#c [data-ph]{opacity:1!important;translate:none!important;scale:none!important;transition:none!important}#c .titre svg .l1,#c .titre svg .l2,#c .titre svg .l3{translate:none!important}</style><a class="acc" href="index.html">Accueil</a><script>addEventListener("load",function(){setTimeout(function(){try{phase(9)}catch(e){}},400)});try{if(performance.getEntriesByType("navigation")[0].type==="reload")location.replace("index.html")}catch(e){}addEventListener("keydown",function(e){if((e.key==="h"||e.key==="H")&&!e.target.isContentEditable&&!e.metaKey&&!e.ctrlKey)location.href="index.html"})</script></body>
 </html>

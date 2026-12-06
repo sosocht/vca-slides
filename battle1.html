@@ -312,7 +312,7 @@ const S=[...document.querySelectorAll('.ecran')],N=[...document.querySelectorAll
 
 N.forEach(n=>{const v=localStorage.getItem(n.dataset.k);if(v)n.innerHTML=v;n.addEventListener('input',()=>localStorage.setItem(n.dataset.k,n.innerHTML))});
 /* Minutage des phases, en secondes depuis le lancement de la slide (calé sur les notes). */
-const T=[[0,.25],[0,10,18,27,38],[0,5,10,16,22,28],[0,.25]];
+const T=[[0,.25],[0,.4,18,27,38],[0,.4,10,16,22,28],[0,.25]];
 let i=0,p=0,parti=false,fils=[];
 const c0=document.getElementById('c'),e1=document.getElementById('e1'),e2=document.getElementById('e2');
 const st=[...e1.querySelectorAll('.stat')],cas=e1.querySelector('.cas'),corps=e1.querySelector('.corps');
@@ -352,5 +352,5 @@ addEventListener('keydown',e=>{
 (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>va(0));
 addEventListener('load',()=>va(0));
 </script>
-<style>.acc{position:fixed;z-index:50;left:1.2vw;bottom:1vw;opacity:0;transition:opacity .2s;font:500 13px sans-serif;color:#8A909C;background:none;text-decoration:none;padding:calc(.5 * var(--u)) calc(1.2 * var(--u));border-radius:99px}.acc:hover{opacity:1;background:rgba(128,128,128,.18)}body:hover .acc{opacity:.35}</style><a class="acc" href="index.html">Accueil</a><script>addEventListener("load",function(){setTimeout(function(){try{phase(9)}catch(e){}},400)});try{if(performance.getEntriesByType("navigation")[0].type==="reload")location.replace("index.html")}catch(e){}addEventListener("keydown",function(e){if((e.key==="h"||e.key==="H")&&!e.target.isContentEditable&&!e.metaKey&&!e.ctrlKey)location.href="index.html"})</script></body>
+<style>.acc{position:fixed;z-index:50;left:1.2vw;bottom:1vw;opacity:0;transition:opacity .2s;font:500 13px sans-serif;color:#8A909C;background:none;text-decoration:none;padding:calc(.5 * var(--u)) calc(1.2 * var(--u));border-radius:99px}.acc:hover{opacity:1;background:rgba(128,128,128,.18)}body:hover .acc{opacity:.35}#c [data-ph]{opacity:1!important;translate:none!important;scale:none!important;transition:none!important}#c .titre svg .l1,#c .titre svg .l2,#c .titre svg .l3{translate:none!important}</style><a class="acc" href="index.html">Accueil</a><script>addEventListener("load",function(){setTimeout(function(){try{phase(9)}catch(e){}},400)});try{if(performance.getEntriesByType("navigation")[0].type==="reload")location.replace("index.html")}catch(e){}addEventListener("keydown",function(e){if((e.key==="h"||e.key==="H")&&!e.target.isContentEditable&&!e.metaKey&&!e.ctrlKey)location.href="index.html"})</script></body>
 </html>

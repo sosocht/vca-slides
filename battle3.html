@@ -336,7 +336,7 @@ const maxP=s=>Math.max(1,...[...s.querySelectorAll('[data-ph]')].map(x=>+x.datas
 function phase(k){p=k;S[i].querySelectorAll('[data-ph]').forEach(x=>x.classList.toggle('vu',+x.dataset.ph<=p))}
 function va(k,fin){i=Math.max(0,Math.min(S.length-1,k));document.body.classList.add('rz');
   S.forEach((s,j)=>s.classList.toggle('on',j===i));N.forEach((n,j)=>n.classList.toggle('on',j===i));U.forEach((n,j)=>n.classList.toggle('on',j===i));
-  phase(fin?maxP(S[i]):0);void document.body.offsetWidth;document.body.classList.remove('rz')}
+  phase(fin?maxP(S[i]):(i>0?1:0));void document.body.offsetWidth;document.body.classList.remove('rz')}
 function avance(){if(p<maxP(S[i])){phase(p+1);return}if(i<S.length-1)va(i+1)}
 function recule(){if(p>0)va(i);else if(i>0)va(i-1,true)}
 addEventListener('keydown',e=>{
@@ -352,5 +352,5 @@ addEventListener('click',e=>{if(!e.target.closest('.notes'))avance()});
 (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>va(0));
 addEventListener('load',()=>va(0));
 </script>
-<style>.acc{position:fixed;z-index:50;left:1.2vw;bottom:1vw;opacity:0;transition:opacity .2s;font:500 13px sans-serif;color:#8A909C;background:none;text-decoration:none;padding:calc(.5 * var(--u)) calc(1.2 * var(--u));border-radius:99px}.acc:hover{opacity:1;background:rgba(128,128,128,.18)}body:hover .acc{opacity:.35}</style><a class="acc" href="index.html">Accueil</a><script>addEventListener("load",function(){setTimeout(function(){try{phase(9)}catch(e){}},400)});try{if(performance.getEntriesByType("navigation")[0].type==="reload")location.replace("index.html")}catch(e){}addEventListener("keydown",function(e){if((e.key==="h"||e.key==="H")&&!e.target.isContentEditable&&!e.metaKey&&!e.ctrlKey)location.href="index.html"})</script></body>
+<style>.acc{position:fixed;z-index:50;left:1.2vw;bottom:1vw;opacity:0;transition:opacity .2s;font:500 13px sans-serif;color:#8A909C;background:none;text-decoration:none;padding:calc(.5 * var(--u)) calc(1.2 * var(--u));border-radius:99px}.acc:hover{opacity:1;background:rgba(128,128,128,.18)}body:hover .acc{opacity:.35}#c [data-ph]{opacity:1!important;translate:none!important;scale:none!important;transition:none!important}#c .titre svg .l1,#c .titre svg .l2,#c .titre svg .l3{translate:none!important}</style><a class="acc" href="index.html">Accueil</a><script>addEventListener("load",function(){setTimeout(function(){try{phase(9)}catch(e){}},400)});try{if(performance.getEntriesByType("navigation")[0].type==="reload")location.replace("index.html")}catch(e){}addEventListener("keydown",function(e){if((e.key==="h"||e.key==="H")&&!e.target.isContentEditable&&!e.metaKey&&!e.ctrlKey)location.href="index.html"})</script></body>
 </html>

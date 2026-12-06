@@ -614,7 +614,7 @@ const S=[...document.querySelectorAll('.ecran')],N=[...document.querySelectorAll
 N.forEach(n=>{const v=localStorage.getItem(n.dataset.k);if(v)n.innerHTML=v;n.addEventListener('input',()=>localStorage.setItem(n.dataset.k,n.innerHTML))});
 const lien=document.getElementById('lien-demo');if(DEMO_URL){lien.href=DEMO_URL;lien.hidden=false}
 /* Minutage des phases, en secondes depuis l'affichage de la slide (calé sur les notes). */
-const T={c:[0,.25],e1:[0,20,25,32,40],e2:[0,2,5,11,14,18],d:[0,.25],m:[0,.25,5],p:[0,.25],b:[0,.25,8,13,25],q:[0,.25],f:[0,.25,6],x:[0,.25]};
+const T={c:[0,.25],e1:[0,.4,25,32,40],e2:[0,.4,5,11,14,18],d:[0,.25],m:[0,.25,5],p:[0,.25],b:[0,.25,8,13,25],q:[0,.25],f:[0,.25,6],x:[0,.25]};
 let i=0,p=0,fils=[];
 const tps=()=>T[S[i].id];
 const e1=document.getElementById('e1'),e2=document.getElementById('e2');
