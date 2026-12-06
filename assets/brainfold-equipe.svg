@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <!-- Brainfold : couches de fichiers rangées sous une feuille pliée, autour d'un noyau. Aplat bleu Klein, sans dégradé. -->
+  <rect width="32" height="32" rx="6" fill="#002FA7"/>
+  <!-- couches de données, de la plus ancienne à la plus récente -->
+  <path d="M7.6 20.6 16 25.2l8.4-4.6" stroke="#fff" stroke-opacity=".45" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M7.6 16.2 16 20.8l8.4-4.6" stroke="#fff" stroke-opacity=".78" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- feuille pliée en deux facettes -->
+  <path d="M16 6.2 7.1 11.2 16 16.2Z" fill="#fff"/>
+  <path d="M16 6.2 24.9 11.2 16 16.2Z" fill="#8FA8EB"/>
+  <!-- noyau -->
+  <circle cx="16" cy="11.2" r="2.1" fill="#002FA7"/>
+  <circle cx="16" cy="11.2" r=".85" fill="#fff"/>
+</svg>
