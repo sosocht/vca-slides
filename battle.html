@@ -56,6 +56,12 @@
   #e1 .f{display:flex;align-items:center;gap:calc(.9 * var(--u));font-size:calc(1.6 * var(--u));font-weight:500;background:#F5F5F6;border-radius:calc(.9 * var(--u));padding:calc(.8 * var(--u)) calc(1.1 * var(--u));white-space:nowrap}
   #e1 .f img{height:calc(2.2 * var(--u));width:calc(2.2 * var(--u));object-fit:contain}
   #e1 .f:nth-of-type(1){transform:rotate(-1.2deg)}#e1 .f:nth-of-type(2){transform:rotate(1deg) translateX(calc(1 * var(--u)))}#e1 .f:nth-of-type(3){transform:rotate(-.6deg) translateX(calc(.3 * var(--u)))}#e1 .f:nth-of-type(4){transform:rotate(1.4deg) translateX(calc(1.3 * var(--u)))}
+  #e1 .f:nth-of-type(n){transform:none}
+  #e1 .f{background:none;border-radius:0;border-top:1px solid var(--filet);padding:calc(.9 * var(--u)) calc(.4 * var(--u));justify-content:space-between}
+  #e1 .f .nm{display:flex;align-items:center;gap:calc(.9 * var(--u))}
+  #e1 .f .au{display:flex;align-items:center;gap:calc(.7 * var(--u));font-weight:400;color:var(--gris);font-size:calc(1.4 * var(--u))}
+  #e1 .f .au img{height:calc(2.6 * var(--u));width:calc(2.6 * var(--u));border-radius:50%;object-fit:cover}
+  #e1 .th{display:flex;justify-content:space-between;font-size:calc(1.2 * var(--u));font-weight:600;color:var(--gris);padding:0 calc(.4 * var(--u)) calc(.7 * var(--u))}
   #e1 .pq{font-size:calc(1.7 * var(--u));margin-top:calc(.5 * var(--u))}
   #e1 .pq b{font-weight:600}
 
@@ -201,14 +207,15 @@
         </div>
         <div class="cas">
           <small>Ce que trouve un agent IA</small>
-          <div class="f"><img src="assets/types/pdf.svg" alt="">facture-loyer.pdf</div>
-          <div class="f"><img src="assets/types/pdf.svg" alt="">facture-loyer (1).pdf</div>
-          <div class="f"><img src="assets/types/pdf.svg" alt="">facture-loyer (2).pdf</div>
-          <div class="f"><img src="assets/types/word.svg" alt="">Facture loyer FINAL corrigée.docx</div>
+      <span class="th"><span>Nom</span><span>Modifié par</span></span>
+          <div class="f"><span class="nm"><img src="assets/types/pdf.svg" alt="">facture-loyer.pdf</span><span class="au"><img src="assets/avatars/galerie-03-96.jpg" alt="">Marc</span></div>
+          <div class="f"><span class="nm"><img src="assets/types/pdf.svg" alt="">facture-loyer (1).pdf</span><span class="au"><img src="assets/avatars/galerie-07-96.jpg" alt="">Sophie</span></div>
+          <div class="f"><span class="nm"><img src="assets/types/pdf.svg" alt="">facture-loyer (2).pdf</span><span class="au"><img src="assets/avatars/galerie-12-96.jpg" alt="">Karim</span></div>
+          <div class="f"><span class="nm"><img src="assets/types/word.svg" alt="">Facture loyer FINAL corrigée.docx</span><span class="au"><img src="assets/avatars/galerie-18-96.jpg" alt="">Léa</span></div>
           <p class="pq"><b>Laquelle est la bonne&#160;?</b></p>
         </div>
       </div>
-      <p class="src">Source : Gartner (2025, 2026)</p><span class="num">2 / 3</span>
+      <p class="src">Source : Gartner (2026)</p><span class="num">2 / 3</span>
     </div></div>
 <div class="ecran" id="e2"><div>
       <span class="marque"><img class="mq-vca" src="assets/vca2-logo.png" alt="Vibe Coding Arena II"><i class="mq-sep"></i><svg viewBox="0 0 64 64"><path d="M32 8L56 20L32 32L8 20Z" fill="#002FA7"/><path d="M10 32L32 43L54 32M10 43L32 54L54 43" fill="none" stroke="#3D63C9" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>Brainfold</span>
