@@ -32,7 +32,7 @@
   #e1 .corps{flex:1;display:grid;grid-template-columns:1fr .92fr;gap:calc(7 * var(--u));align-items:center;margin-top:calc(2 * var(--u))}
   .ecran h2{margin-top:calc(2 * var(--u))}
   #x .merci h2{margin-top:0}
-  #e1 .stats{display:flex;flex-direction:column;gap:calc(4.2 * var(--u))}
+  #e1 .stats{display:flex;flex-direction:column-reverse;gap:calc(4.2 * var(--u))}
   #e1 .stat b{display:block;font-size:calc(6.4 * var(--u));font-weight:600;line-height:1;letter-spacing:-.035em;color:var(--bleu);white-space:nowrap}
   #e1 .stat p{font-size:calc(2 * var(--u));margin-top:calc(1.2 * var(--u));line-height:1.3;max-width:calc(34 * var(--u))}
   #e1 .stats{align-items:flex-start;padding-left:calc(5 * var(--u))}
@@ -232,7 +232,7 @@
         <div class="stats">
           <div class="stat"><b><i>≈</i>80&#160;%</b><p>des données d'une entreprise sont des documents et des fichiers.</p>
             <div class="lg"><img src="assets/types/pdf.svg" alt="PDF"><img src="assets/types/word.svg" alt="Word"><img src="assets/types/excel.svg" alt="Excel"><img src="assets/types/powerpoint.svg" alt="PowerPoint"><img src="assets/types/outlook.svg" alt="Outlook"><img src="assets/types/gmail.svg" alt="Gmail"></div></div>
-          <div class="stat"><b><i>+</i>6<small>sur 10</small></b><p>entreprises ne sont pas sûres de bien gérer leurs documents pour l'IA.</p></div>
+          <div class="stat"><b>63&#160;%</b><p>des entreprises n'ont pas de gestion de données pour l'IA.</p></div>
         </div>
         <div class="cas">
           <small>Ce que trouve un agent IA</small>
@@ -326,7 +326,7 @@ function mesure(){document.body.classList.add('mes');[...st,cas].forEach(x=>x.st
 function vers(el,r,cx,cy,k){el.style.transform=`translate(${cx-r.x}px,${cy-r.y}px) scale(${k})`}
 function pose(){if(!R)return;const c=R.c,fixe=document.body.classList.contains('fixe');
   if(fixe||p>=4){[...st,cas].forEach(x=>x.style.transform='none');return}
-  if(p<=2){const k=Math.min(1.3,c.width*.44/Math.max(R.s[0].w,R.s[1].w)),y0=c.top+c.height*.46-R.s[0].h*k/2;vers(st[0],R.s[0],c.left+c.width*.25,y0+R.s[0].h*k/2,k);vers(st[1],R.s[1],c.left+c.width*.76,y0+R.s[1].h*k/2,k);cas.style.transform='scale(.9)'}
+  if(p<=2){const k=Math.min(1.3,c.width*.44/Math.max(R.s[0].w,R.s[1].w)),y0=c.top+c.height*.46-R.s[0].h*k/2;vers(st[0],R.s[0],c.left+c.width*.76,y0+R.s[0].h*k/2,k);vers(st[1],R.s[1],c.left+c.width*.25,y0+R.s[1].h*k/2,k);cas.style.transform='scale(.9)'}
   else{const k=.8;st.forEach((x,j)=>vers(x,R.s[j],R.s[j].x-R.s[j].w*(1-k)/2,R.s[j].y,k));vers(cas,R.k,c.left+c.width*.64,c.top+c.height*.5,1.16)}}
 function phase(k){p=k;if(i===0)c0.querySelectorAll('[data-ph]').forEach(x=>x.classList.toggle('vu',+x.dataset.ph<=p));else if(i===1){e1.dataset.p=p;pose()}else if(i===2){et.forEach((x,j)=>x.classList.toggle('vu',p>=j+1));ga.forEach(x=>x.classList.toggle('vu',p>=5))}else S[i].querySelectorAll('[data-ph]').forEach(x=>x.classList.toggle('vu',+x.dataset.ph<=p))}
 function programme(){fils.forEach(clearTimeout);fils=[];const t=T[i];for(let j=p+1;j<t.length;j++)fils.push(setTimeout(()=>phase(j),(t[j]-t[p])*1000))}
