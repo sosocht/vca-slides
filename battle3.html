@@ -207,7 +207,7 @@
 
   /* battles 2 et 3 */
   .bl2{flex:1;display:grid;gap:calc(4 * var(--u));align-items:center;margin-top:calc(2 * var(--u))}
-  .bl2.deux{grid-template-columns:1fr 1fr}
+  .bl2.deux{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .carte{background:#fff;border:1px solid var(--filet);border-radius:calc(1.8 * var(--u));padding:calc(2.4 * var(--u));display:flex;flex-direction:column;gap:calc(1.2 * var(--u))}
   .carte small{font-size:calc(1.4 * var(--u));font-weight:600;color:var(--gris)}
   .carte .q{font-size:calc(2 * var(--u));font-weight:600}
@@ -231,6 +231,20 @@
   .vs{display:flex;flex-direction:column;gap:calc(1.1 * var(--u));font-size:calc(1.9 * var(--u));font-weight:500}
   .vs i{font-style:normal;color:var(--vert);font-weight:700;margin-right:.5em}
   .vs.x i{color:var(--rouge)}
+  .ias{display:flex;gap:calc(2.4 * var(--u));justify-content:center;align-items:center;margin-top:calc(2.6 * var(--u))}
+  .ias img{height:calc(3.6 * var(--u));width:auto}
+  .an{align-items:stretch;margin-top:calc(1 * var(--u))}
+  .tr{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:calc(.7 * var(--u))}
+  .fd{display:flex;flex-direction:column;gap:calc(.35 * var(--u))}
+  .fd b{font-size:calc(1.3 * var(--u));font-weight:700}
+  .fd.ix{grid-column:1/-1;flex-direction:row}.fd.ix b{background:#EEF1F9;border-radius:calc(.5 * var(--u));padding:calc(.3 * var(--u)) calc(.9 * var(--u));color:var(--bleu)}
+  .fd.ix.lu b{background:var(--bleu);color:#fff}
+  .fi{font-size:calc(1 * var(--u));background:#F5F5F6;border-radius:calc(.4 * var(--u));padding:calc(.3 * var(--u)) calc(.5 * var(--u));white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:background .15s}
+  .fi.lu{background:rgba(0,47,167,.16)}.fi.ok{background:var(--vert);color:#fff;font-weight:600}
+  .bilan{margin-top:calc(2.2 * var(--u));font-size:calc(1.7 * var(--u));font-weight:600;display:flex;gap:calc(.6 * var(--u));align-items:center}.bilan span:first-child{font-size:calc(2.6 * var(--u));color:var(--bleu)}
+  .bilan em{font-style:normal}
+  .tr0{margin-left:auto;font-size:calc(1.3 * var(--u));color:#117245}
+  .pil3.av{justify-content:center}
 </style>
 </head>
 <body>
@@ -263,11 +277,26 @@
 <div class="ecran" id="m2"><div>
       <span class="marque"><img class="mq-vca" src="assets/vca2-logo.png" alt="Vibe Coding Arena II"><i class="mq-sep"></i><svg viewBox="0 0 64 64"><path d="M32 8L56 20L32 32L8 20Z" fill="#002FA7"/><path d="M10 32L32 43L54 32M10 43L32 54L54 43" fill="none" stroke="#3D63C9" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>Brainfold</span>
       <h2>Brainfold range<br>avant que l'agent cherche.</h2>
-      <div class="bl2 deux">
-        <div class="carte" data-ph="1"><small>Ils cherchent dans le désordre</small><div class="lgs"><img src="assets/copilot.svg" alt="Copilot"><img src="assets/glean.svg" alt="Glean"></div><p class="gl" style="margin:0">L'agent lit tout et devine la bonne version.</p></div>
-        <div class="carte" data-ph="2"><small>Brainfold</small><div class="vs"><span><i>+</i>Une version de référence</span><span><i>+</i>Doublons et anciennes versions écartés</span><span><i>+</i>Originaux intacts</span><span><i>+</i>Marche avec Copilot</span></div></div>
+      <div class="ias" data-ph="1"><img src="assets/chatgpt.svg" alt=""><img src="assets/claude.svg" alt=""><img src="assets/gemini.svg" alt=""><img src="assets/copilot.svg" alt=""><img src="assets/grok.svg" alt=""><img src="assets/deepseek.svg" alt=""><img src="assets/mistral.svg" alt=""></div>
+      <div class="bl2 deux an" data-ph="1">
+        <div class="carte"><small>Sans Brainfold : l'agent lit tout</small><div class="tr"><div class="fd"><b>Contrats</b><span class="fi">contrat-a.pdf</span><span class="fi">contrat-b.pdf</span><span class="fi">avenant.docx</span><span class="fi">cgv.pdf</span></div><div class="fd"><b>Devis</b><span class="fi">devis-v1.pdf</span><span class="fi">devis-v2.docx</span><span class="fi cible">devis-dupont-v3.pdf</span><span class="fi">devis-final.docx</span></div><div class="fd"><b>RH</b><span class="fi">fiche-poste.docx</span><span class="fi">planning.xlsx</span><span class="fi">note-rh.pdf</span><span class="fi">onboarding.pdf</span></div><div class="fd"><b>Compta</b><span class="fi">bilan.xlsx</span><span class="fi">facture-12.pdf</span><span class="fi">facture-13.pdf</span><span class="fi">budget.xlsx</span></div><div class="fd"><b>Clients</b><span class="fi">liste.xlsx</span><span class="fi">dupont.pdf</span><span class="fi">martin.pdf</span><span class="fi">suivi.docx</span></div></div><div class="bilan" id="b0"><span id="c0">0</span> <em id="l0">fichier lu</em><span class="tr0" id="r0"></span></div></div>
+        <div class="carte"><small>Avec Brainfold : l'agent lit l'index</small><div class="tr"><div class="fd ix"><b>index.md</b></div><div class="fd"><b>Contrats</b><span class="fi">contrat-a.pdf</span><span class="fi">contrat-b.pdf</span><span class="fi">avenant.docx</span><span class="fi">cgv.pdf</span></div><div class="fd"><b>Devis</b><span class="fi">devis-v1.pdf</span><span class="fi">devis-v2.docx</span><span class="fi cible">devis-dupont-v3.pdf</span><span class="fi">devis-final.docx</span></div><div class="fd"><b>RH</b><span class="fi">fiche-poste.docx</span><span class="fi">planning.xlsx</span><span class="fi">note-rh.pdf</span><span class="fi">onboarding.pdf</span></div><div class="fd"><b>Compta</b><span class="fi">bilan.xlsx</span><span class="fi">facture-12.pdf</span><span class="fi">facture-13.pdf</span><span class="fi">budget.xlsx</span></div><div class="fd"><b>Clients</b><span class="fi">liste.xlsx</span><span class="fi">dupont.pdf</span><span class="fi">martin.pdf</span><span class="fi">suivi.docx</span></div></div><div class="bilan" id="b1"><span id="c1">0</span> <em id="l1">fichier lu</em><span class="tr0" id="r1"></span></div></div>
       </div>
-      <p class="src">Sources : sites de Microsoft et de Glean (consultés le 05/12/2026)</p><span class="num">3 / 4</span>
+      <div class="pil3 av" data-ph="2"><span>Une version de référence</span><span>Doublons écartés</span><span>Originaux intacts</span><span>Moins de fichiers lus</span></div>
+      <script>
+(function(){const sl=document.getElementById('m2');const L=[...sl.querySelectorAll('.carte')[0].querySelectorAll('.fi')],R=[...sl.querySelectorAll('.carte')[1].querySelectorAll('.fi')],ix=sl.querySelector('.ix');
+const c0=sl.querySelector('#c0'),c1=sl.querySelector('#c1'),r0=sl.querySelector('#r0'),r1=sl.querySelector('#r1');let first=true,run=0;
+const reset=()=>{[...L,...R].forEach(x=>x.classList.remove('lu','ok'));ix.classList.remove('lu');c0.textContent=c1.textContent=0;sl.querySelector('#l0').textContent=sl.querySelector('#l1').textContent='fichier lu';r0.textContent=r1.textContent='';};
+const cible=L.findIndex(x=>x.classList.contains('cible'));
+async function cycle(id){reset();await w(600);let n=0;
+ for(let i=0;i<L.length;i++){if(id!==run)return;L[i].classList.add('lu');c0.textContent=++n;sl.querySelector('#l0').textContent=n>1?'fichiers lus':'fichier lu';if(i===cible){L[i].classList.add('ok');r0.textContent='Trouvé, après avoir tout lu';}await w(110);if(i===cible)await w(1)}
+ await w(500);ix.classList.add('lu');c1.textContent=1;await w(700);const t=R.find(x=>x.classList.contains('cible'));t.classList.add('lu','ok');c1.textContent=2;sl.querySelector('#l1').textContent='fichiers lus';r1.textContent='Trouvé en 2 lectures';await w(2200);
+ if(first){first=false;if(typeof phase==='function'&&typeof S!=='undefined'&&S[i]===sl&&p<2)phase(2)}}
+const w=ms=>new Promise(r=>setTimeout(r,ms));
+setInterval(()=>{if(!sl.classList.contains('on')){run++;return}if(sl.dataset.go==run)return;sl.dataset.go=++run;(async()=>{const id=run;while(id===run&&sl.classList.contains('on')){await cycle(id)}})()},400);
+})();
+      </script>
+      <span class="num">3 / 4</span>
     </div></div>
 <div class="ecran" id="x"><div>
       <span class="marque"><img class="mq-vca" src="assets/vca2-logo.png" alt="Vibe Coding Arena II"><i class="mq-sep"></i><svg viewBox="0 0 64 64"><path d="M32 8L56 20L32 32L8 20Z" fill="#002FA7"/><path d="M10 32L32 43L54 32M10 43L32 54L54 43" fill="none" stroke="#3D63C9" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>Brainfold</span>
