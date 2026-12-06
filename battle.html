@@ -148,6 +148,31 @@
   #c .sig{text-box:trim-both cap alphabetic;position:absolute;left:var(--m);bottom:var(--m);font-size:calc(1.35 * var(--u));line-height:1.55;color:#C9D5F5}
   #c .sig b{color:#fff;font-weight:600}
   /* couverture : dégradé doux, logo VCA gris, signature centrée en italique, date à la place du numéro */
+  /* 10. Merci */
+  #x .merci{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(2 * var(--u))}
+  #x .merci h2{font-size:calc(11 * var(--u));letter-spacing:-.04em}
+  #x .merci p{font-size:calc(2.4 * var(--u));color:var(--gris)}
+  body:not(.fixe) #x .merci>:not(.vu){scale:.94}
+  /* fermeture : un cercle noir se referme sur le texte (état final = cercle fermé) */
+  #x .merci{position:relative}
+  #x .merci>*{position:relative;z-index:1}
+  #x .merci::before{content:"";position:absolute;left:50%;top:50%;width:calc(40 * var(--u));height:calc(40 * var(--u));translate:-50% -50%;border-radius:50%;box-shadow:0 0 0 300vmax var(--encre);pointer-events:none;z-index:0}
+  #x .num{z-index:1;color:rgba(255,255,255,.62)}
+  #x .marque{z-index:1;color:#fff}
+  #x .marque svg path:first-child{fill:#fff}
+  #x .marque svg path:last-child{stroke:#8FA8EB}
+  @media (prefers-reduced-motion:no-preference){
+    body:not(.fixe) #x.on .merci::before{animation:iris 1.6s cubic-bezier(.65,0,.35,1) 1.2s both}
+    body:not(.fixe) #x.on .num{animation:numx 1.6s cubic-bezier(.65,0,.35,1) 1.2s both}
+    body:not(.fixe) #x.on .marque{animation:mqx 1.6s cubic-bezier(.65,0,.35,1) 1.2s both}
+    body:not(.fixe) #x.on .marque svg path{animation:mqs 1.6s cubic-bezier(.65,0,.35,1) 1.2s both}
+  }
+  @keyframes iris{from{width:190vmax;height:190vmax}}
+  @keyframes numx{from{color:var(--gris)}}
+  @keyframes mqx{from{color:#0B0D12}}
+  @keyframes mqs{from{fill:#002FA7;stroke:#3D63C9}}
+  @property --lg1{syntax:'<color>';inherits:true;initial-value:#002FA7}
+  @property --lg2{syntax:'<color>';inherits:true;initial-value:#3D63C9}
   .ecran.bleu#c{background:linear-gradient(45deg,#2F55C4 0%,#5F82D8 50%,#BDCBEE 100%)}
   #c .vca{height:calc(3 * var(--u));filter:saturate(.85);opacity:.8}
   #c .sous{color:rgba(255,255,255,.94)}
@@ -215,7 +240,7 @@
           <p class="pq"><b>Laquelle est la bonne&#160;?</b></p>
         </div>
       </div>
-      <p class="src">Source : Gartner (2026)</p><span class="num">2 / 3</span>
+      <p class="src">Source : Gartner (2026)</p><span class="num">2 / 4</span>
     </div></div>
 <div class="ecran" id="e2"><div>
       <span class="marque"><img class="mq-vca" src="assets/vca2-logo.png" alt="Vibe Coding Arena II"><i class="mq-sep"></i><svg viewBox="0 0 64 64"><path d="M32 8L56 20L32 32L8 20Z" fill="#002FA7"/><path d="M10 32L32 43L54 32M10 43L32 54L54 43" fill="none" stroke="#3D63C9" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>Brainfold</span>
@@ -249,12 +274,18 @@
 </div>
 <div class="bo fin"><svg class="bo-svg" aria-hidden="true"><path class="bo-l"/><path class="bo-p"/></svg><div class="row g1"><span class="pill"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-14 5.3M4 12a8 8 0 0 1 14-5.3"></path><path d="M18 3v4h-4M6 21v-4h4"></path></svg>En continu</span><span class="s">un nouveau fichier ou un nouveau poste relance le tour</span></div></div>
 </div></div></div>
-      <span class="num">3 / 3</span>
+      <span class="num">3 / 4</span>
+    </div></div>
+<div class="ecran" id="x"><div>
+      <span class="marque"><img class="mq-vca" src="assets/vca2-logo.png" alt="Vibe Coding Arena II"><i class="mq-sep"></i><svg viewBox="0 0 64 64"><path d="M32 8L56 20L32 32L8 20Z" fill="#002FA7"/><path d="M10 32L32 43L54 32M10 43L32 54L54 43" fill="none" stroke="#3D63C9" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>Brainfold</span>
+      <div class="merci"><h2 data-ph="1">Merci</h2><p data-ph="1">au jury de la battle 1</p></div>
+      <span class="num">4 / 4</span>
     </div></div>
 <div class="memo">
   <ul class="on"><li>Se présenter : Out of Context</li><li>Le nom : Brainfold</li><li>La promesse en une phrase</li></ul>
   <ul><li>Question au public</li><li>Contexte : les agents IA</li><li>Deux chiffres</li><li>Un cas concret</li><li>Le problème en une phrase</li></ul>
   <ul><li>Brainfold en une phrase</li><li>La cible : une PME</li><li>Les 4 étapes</li><li>Les 3 bénéfices</li><li>« On vous montre »</li></ul>
+  <ul><li>Merci</li><li>Une question ?</li></ul>
 </div>
 <div class="notes on" data-k="battle-n0-v1" contenteditable="true" spellcheck="false">
       <p><em>« Bonjour, nous sommes Out of Context : Valentin, Nathan et moi, Sofian. Voici Brainfold.</em></p>
@@ -269,12 +300,15 @@
       <p>« Nous, c'est <em>Brainfold</em>. On range les documents d'une PME pour que ses agents IA travaillent sur une bonne base. En quatre étapes.</p>
       <p>On récupère les documents là où ils sont, dans le drive ou sur les ordinateurs, et chaque salarié décrit son poste. On construit la structure : des dossiers, des sous-dossiers, et qui a le droit de voir quoi. On convertit chaque document : une seule version, avec un nom clair et sa date. Et l'IA de l'entreprise travaille là-dessus.</p>
       <p>Résultat : elle est fiable, parce qu'elle lit la bonne version. Plus rapide, parce qu'un index lui dit quel fichier ouvrir. Et moins chère, parce qu'elle lit un fichier au lieu de tout le dossier. <em>On vous montre.</em> » <i>(la démo démarre, 2 minutes)</i></p></div>
+<div class="notes" data-k="battle-n3-v1" contenteditable="true" spellcheck="false">
+      <p>« Merci au jury. Avec Brainfold, vos agents IA arrêtent de deviner. »</p>
+    </div>
 <script>
 const S=[...document.querySelectorAll('.ecran')],N=[...document.querySelectorAll('.notes')],M=document.querySelector('.memo'),U=[...M.querySelectorAll('ul')];
 
 N.forEach(n=>{const v=localStorage.getItem(n.dataset.k);if(v)n.innerHTML=v;n.addEventListener('input',()=>localStorage.setItem(n.dataset.k,n.innerHTML))});
 /* Minutage des phases, en secondes depuis le lancement de la slide (calé sur les notes). */
-const T=[[0,.25],[0,10,18,27,38],[0,5,10,16,22,28]];
+const T=[[0,.25],[0,10,18,27,38],[0,5,10,16,22,28],[0,.25]];
 let i=0,p=0,parti=false,fils=[];
 const c0=document.getElementById('c'),e1=document.getElementById('e1'),e2=document.getElementById('e2');
 const st=[...e1.querySelectorAll('.stat')],cas=e1.querySelector('.cas'),corps=e1.querySelector('.corps');
@@ -290,7 +324,7 @@ function pose(){if(!R)return;const c=R.c,fixe=document.body.classList.contains('
   if(fixe||p>=4){[...st,cas].forEach(x=>x.style.transform='none');return}
   if(p<=2){const k=Math.min(1.3,c.width*.44/Math.max(R.s[0].w,R.s[1].w)),y0=c.top+c.height*.46-R.s[0].h*k/2;vers(st[0],R.s[0],c.left+c.width*.25,y0+R.s[0].h*k/2,k);vers(st[1],R.s[1],c.left+c.width*.76,y0+R.s[1].h*k/2,k);cas.style.transform='scale(.9)'}
   else{const k=.8;st.forEach((x,j)=>vers(x,R.s[j],R.s[j].x-R.s[j].w*(1-k)/2,R.s[j].y,k));vers(cas,R.k,c.left+c.width*.64,c.top+c.height*.5,1.16)}}
-function phase(k){p=k;if(i===0)c0.querySelectorAll('[data-ph]').forEach(x=>x.classList.toggle('vu',+x.dataset.ph<=p));else if(i===1){e1.dataset.p=p;pose()}else{et.forEach((x,j)=>x.classList.toggle('vu',p>=j+1));ga.forEach(x=>x.classList.toggle('vu',p>=5))}}
+function phase(k){p=k;if(i===0)c0.querySelectorAll('[data-ph]').forEach(x=>x.classList.toggle('vu',+x.dataset.ph<=p));else if(i===1){e1.dataset.p=p;pose()}else if(i===2){et.forEach((x,j)=>x.classList.toggle('vu',p>=j+1));ga.forEach(x=>x.classList.toggle('vu',p>=5))}else S[i].querySelectorAll('[data-ph]').forEach(x=>x.classList.toggle('vu',+x.dataset.ph<=p))}
 function programme(){fils.forEach(clearTimeout);fils=[];const t=T[i];for(let j=p+1;j<t.length;j++)fils.push(setTimeout(()=>phase(j),(t[j]-t[p])*1000))}
 function va(k,fin){fils.forEach(clearTimeout);fils=[];i=Math.max(0,Math.min(S.length-1,k));
   S.forEach((s,j)=>s.classList.toggle('on',j===i));N.forEach((n,j)=>n.classList.toggle('on',j===i));U.forEach((n,j)=>n.classList.toggle('on',j===i));
