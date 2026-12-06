@@ -35,6 +35,10 @@
   #e1 .stat b{display:block;font-size:calc(6.4 * var(--u));font-weight:600;line-height:1;letter-spacing:-.035em;color:var(--bleu);white-space:nowrap}
   #e1 .stat p{font-size:calc(2 * var(--u));margin-top:calc(1.2 * var(--u));line-height:1.3;max-width:calc(34 * var(--u));text-wrap:balance}
   #e1 .stats{align-items:flex-start}
+  #e1 .corps{position:relative}
+  #e1 .sep{position:absolute;left:50%;top:calc(46% - 11 * var(--u));height:calc(22 * var(--u));border-left:calc(.2 * var(--u)) dotted rgba(11,13,18,.28);transition:opacity .6s ease;pointer-events:none}
+  body:not(.fixe) #e1:is([data-p="0"],[data-p="1"],[data-p="3"],[data-p="4"]) .sep{opacity:0}
+  body.fixe #e1 .sep{display:none}
   #e1 .stat b i{font-style:normal;font-weight:500;font-size:.62em;margin-right:.12em;vertical-align:.12em}
   #e1 .stat b small{font-size:.5em;letter-spacing:-.02em;margin-left:.3em}
   #e1 .stat b i.pl{font-size:.5em;font-weight:600;letter-spacing:-.02em;margin-right:.3em;vertical-align:0}
@@ -367,7 +371,7 @@
 <div class="ecran" id="e1"><div>
   <span class="marque"><img class="mq-vca" src="assets/vca2-logo.png" alt="Vibe Coding Arena II"><i class="mq-sep"></i><svg viewBox="0 0 64 64"><use href="#bf"/></svg>Brainfold</span>
   <h2>Les agents IA travaillent<br>sur une mauvaise base.</h2>
-  <div class="corps">
+  <div class="corps"><i class="sep"></i>
     <div class="stats">
       <div class="stat"><b><i>≈</i>80&#160;%</b><p>des données d'une entreprise sont des documents et des fichiers.</p>
         <div class="lg"><img src="assets/types/pdf.svg" alt="PDF"><img src="assets/types/word.svg" alt="Word"><img src="assets/types/excel.svg" alt="Excel"><img src="assets/types/powerpoint.svg" alt="PowerPoint"><img src="assets/types/outlook.svg" alt="Outlook"><img src="assets/types/gmail.svg" alt="Gmail"></div></div>
@@ -613,7 +617,7 @@ function mesure(){document.body.classList.add('mes');[...st,cas].forEach(x=>x.st
 function vers(el,r,cx,cy,k){el.style.transform=`translate(${cx-r.x}px,${cy-r.y}px) scale(${k})`}
 function pose(){if(!R)return;const c=R.c,fixe=document.body.classList.contains('fixe');
   if(fixe||p>=4){[...st,cas].forEach(x=>x.style.transform='none');return}
-  if(p<=2){const k=Math.min(1.3,c.width*.44/Math.max(R.s[0].w,R.s[1].w)),y=c.top+c.height*.46;vers(st[0],R.s[0],c.left+c.width*.25,y,k);vers(st[1],R.s[1],c.left+c.width*.76,y,k);cas.style.transform='scale(.9)'}
+  if(p<=2){const k=Math.min(1.3,c.width*.44/Math.max(R.s[0].w,R.s[1].w)),y0=c.top+c.height*.46-R.s[0].h*k/2;vers(st[0],R.s[0],c.left+c.width*.25,y0+R.s[0].h*k/2,k);vers(st[1],R.s[1],c.left+c.width*.76,y0+R.s[1].h*k/2,k);cas.style.transform='scale(.9)'}
   else{const k=.8;st.forEach((x,j)=>vers(x,R.s[j],R.s[j].x-R.s[j].w*(1-k)/2,R.s[j].y,k));vers(cas,R.k,c.left+c.width*.64,c.top+c.height*.5,1.16)}}
 function phase(k){p=k;const s=S[i];
   if(s===e1){e1.dataset.p=p;pose()}
